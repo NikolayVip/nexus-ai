@@ -6,6 +6,7 @@ import { getTaskAttemptCount } from '../data/progress/selectors';
 import { progressStore } from '../data/progress/browserStore';
 import { useGrade } from '../hooks/useGrade';
 import { useProgressState, useSubjects } from '../hooks/useProgress';
+import { checkNumericAnswer, checkShortTextAnswer } from '../data/answerCheck';
 import './assignments.css';
 
 export default function AssignmentsPage() {
@@ -39,14 +40,11 @@ export default function AssignmentsPage() {
     if (typeof answer !== 'string' || question.correctAnswer === undefined) return false;
     
     if (type === 'numeric') {
-      const userNum = Number(answer.trim().replace(',', '.'));
-      const correctNum = Number(question.correctAnswer.trim().replace(',', '.'));
-      if (answer.trim() === '' || !Number.isFinite(userNum) || !Number.isFinite(correctNum)) return false;
-      return Math.abs(userNum - correctNum) <= (question.tolerance ?? 0.01);
+      return checkNumericAnswer(answer, question.correctAnswer, question.tolerance);
     }
     
     // short-text
-    return answer.trim().toLowerCase() === question.correctAnswer.trim().toLowerCase();
+    return checkShortTextAnswer(answer, question.correctAnswer);
   };
 
   const score = selected ? selected.questions.filter((q) => isAnswerCorrect(q, answers[q.id])).length : 0;

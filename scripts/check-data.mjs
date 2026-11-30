@@ -867,6 +867,47 @@ test('buildReplyInput: контекст берётся из данных, lastSc
 });
 
 // =====================================================================
+// Нормализация ответов (Task 2)
+// =====================================================================
+
+const answerCheck = load('src/data/answerCheck.js');
+
+test('normalizeAnswer: заменяет юникодный минус на дефис, запятую на точку, схлопывает пробелы', () => {
+  assert.equal(answerCheck.normalizeAnswer('−3'), '-3');
+  assert.equal(answerCheck.normalizeAnswer('− 3'), '- 3');
+  assert.equal(answerCheck.normalizeAnswer('0,5'), '0.5');
+  assert.equal(answerCheck.normalizeAnswer('  0,5  '), '0.5');
+  assert.equal(answerCheck.normalizeAnswer('0.50'), '0.50');
+  assert.equal(answerCheck.normalizeAnswer('  hello   world  '), 'hello world');
+  assert.equal(answerCheck.normalizeAnswer('D > 0'), 'D > 0');
+  assert.equal(answerCheck.normalizeAnswer('D > 0'), 'D > 0');
+  // en-dash, em-dash, hyphen, non-breaking hyphen
+  assert.equal(answerCheck.normalizeAnswer('−3'), '-3');
+  assert.equal(answerCheck.normalizeAnswer('–3'), '-3');
+  assert.equal(answerCheck.normalizeAnswer('—3'), '-3');
+  assert.equal(answerCheck.normalizeAnswer('‑3'), '-3');
+});
+
+test('checkNumericAnswer: сравнивает числа с учётом допуска после нормализации', () => {
+  assert.equal(answerCheck.checkNumericAnswer('−3', '-3'), true);
+  assert.equal(answerCheck.checkNumericAnswer('0,5', '0.5'), true);
+  assert.equal(answerCheck.checkNumericAnswer('0.50', '0.5', 0.01), true);
+  assert.equal(answerCheck.checkNumericAnswer('3.14', '3.14159', 0.01), true);
+  assert.equal(answerCheck.checkNumericAnswer('3.14', '3.14159', 0.001), false);
+  assert.equal(answerCheck.checkNumericAnswer('abc', '3'), false);
+  assert.equal(answerCheck.checkNumericAnswer('', '3'), false);
+  assert.equal(answerCheck.checkNumericAnswer('3', 'abc'), false);
+});
+
+test('checkShortTextAnswer: сравнивает текст без учёта регистра и лишних пробелов после нормализации', () => {
+  assert.equal(answerCheck.checkShortTextAnswer('Климат', 'климат'), true);
+  assert.equal(answerCheck.checkShortTextAnswer('  ЛИРИЧЕСКИЙ ГЕРОЙ  ', 'лирический герой'), true);
+  assert.equal(answerCheck.checkShortTextAnswer('D > 0', 'd > 0'), true);
+  assert.equal(answerCheck.checkShortTextAnswer('D>0', 'D > 0'), false); // пробелы важны после схлопывания
+  assert.equal(answerCheck.checkShortTextAnswer('квадратное', 'Квадратное'), true);
+});
+
+// =====================================================================
 // Этап 6: существующие страницы и маршруты
 // =====================================================================
 
