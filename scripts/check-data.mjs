@@ -972,7 +972,7 @@ test('очистка во время ожидания: старый ответ �
 // Этап 7: сохранение и восстановление прогресса
 // =====================================================================
 
-const { STORAGE_KEY, BACKUP_KEY, emptyProgress, toDayKey, isDayKey, MAX_STUDY_DAYS, MAX_TASK_RESULTS } = load('src/data/progress/model.js');
+const { STORAGE_KEY, BACKUP_KEY, emptyProgress, toDayKey, isDayKey, MAX_STUDY_DAYS, MAX_TASK_RESULTS, MAX_GOALS } = load('src/data/progress/model.js');
 const { loadProgress, getBrowserStorage } = load('src/data/progress/storage.js');
 const { createProgressStore } = load('src/data/progress/store.js');
 const { normalizeProgress } = load('src/data/progress/normalize.js');
@@ -1406,7 +1406,7 @@ test('занятие по закрытой теме нельзя записат�
   assert.equal(mathOf(store).topics[0].status, 'completed');
   assert.equal(store.recordStudy(ref('math', 'quadratic')).reason, 'locked');
   assert.equal(store.recordStudy(ref('math', 'нет')).reason, 'unknown_topic');
-  assert.deepEqual(Object.keys(refusalMessage).sort(), ['completed', 'invalid_input', 'locked', 'no_change', 'not_started', 'unknown_topic']);
+  assert.deepEqual(Object.keys(refusalMessage).sort(), ['completed', 'invalid_input', 'limit_reached', 'locked', 'no_change', 'not_started', 'unknown_topic']);
 });
 
 test('13. серия дней и недельная активность считаются только по реальным дням занятий', () => {
@@ -1454,30 +1454,58 @@ test('14. цели: сохраняются, прогресс считается 
   assert.equal(store.addGoal(HEAT).changed, true);
   assert.equal(store.addGoal(HEAT).reason, 'no_change', 'дубликат не добавляется');
   assert.equal(store.addGoal(ref('physics', 'нет')).reason, 'unknown_topic');
-  assert.equal(store.addGoal(ref('physics', 'light')).changed, true, 'цель на пока закрытую тему допустима');
+  // цель на закрытую тему — отказ locked (Task 6)
+  assert.equal(store.addGoal(ref('physics', 'light')).reason, 'locked');
 
   const goals = () => getGoals(subjectsOf(store), store.getState());
-  assert.deepEqual(goals().map((g) => [g.progress, g.status]), [[0, 'active'], [0, 'active']]);
+  // Только одна цель добавлена (вторая на locked тему отклонена)
+  assert.deepEqual(goals().map((g) => [g.progress, g.status]), [[0, 'active']]);
   assert.ok(goals().every((g) => g.deadline === undefined), 'сроки не выдумываются');
 
   finish(store, HEAT, 2);
   assert.equal(goals()[0].progress, 40); // 2 из 5
   finish(store, HEAT, 3);
   assert.deepEqual([goals()[0].progress, goals()[0].status], [100, 'done']);
-  assert.equal(goals()[1].progress, 0, 'у закрытой темы прогресса нет');
-  assert.equal(store.addGoal(HEAT).reason, 'completed' === store.addGoal(HEAT).reason ? 'completed' : 'no_change');
+  assert.equal(store.addGoal(HEAT).reason, 'completed');
 
   const restored = createProgressStore({ storage });
   assert.deepEqual(getGoals(getSubjects(8, restored.getState()), restored.getState()), goals());
   assert.equal(restored.removeGoal(goals()[0].id).changed, true);
   assert.equal(restored.removeGoal('goal:нет').reason, 'no_change');
-  assert.equal(getGoals(getSubjects(8, restored.getState()), restored.getState()).length, 1);
+  assert.equal(getGoals(getSubjects(8, restored.getState()), restored.getState()).length, 0);
 
   // цель на несуществующую тему при загрузке отбрасывается
   const stale = { ...emptyProgress(), goals: [{ id: 'g', kind: 'complete_topic', grade: 8, subjectId: 'math', topicId: 'удалена', createdAt: '2026-10-24T09:00:00.000Z' }] };
   assert.deepEqual(loadProgress(memoryStorage({ [STORAGE_KEY]: JSON.stringify(stale) })).state.goals, []);
   // цели чужого класса не показываются
   assert.deepEqual(getGoals(getSubjects(8), { ...emptyProgress(), goals: [{ ...stale.goals[0], grade: 5 }] }), []);
+});
+
+test('addGoal: limit_reached при превышении MAX_GOALS', () => {
+  const { store } = newStore();
+  // Создаём состояние с MAX_GOALS целями напрямую через хранилище
+  const state = store.getState();
+  // Используем реальные темы математики
+  const mathSubject = getSubjects(8, state).find((s) => s.id === 'math');
+  const mathTopics = mathSubject?.topics.map((t) => t.id) ?? ['fractions', 'roots', 'quadratic', 'inequalities', 'powers'];
+  const goals = Array.from({ length: MAX_GOALS }, (_, i) => ({
+    id: `goal:8:math:${mathTopics[i % mathTopics.length]}-${i}`,
+    kind: 'complete_topic',
+    grade: 8,
+    subjectId: 'math',
+    topicId: mathTopics[i % mathTopics.length],
+    createdAt: '2026-10-24T09:00:00.000Z',
+  }));
+  // Используем внутренний метод для установки состояния (в тестах можно манипулировать напрямую)
+  const manipulatedState = { ...state, goals };
+  // Создаём новый store с заполненными целями
+  const memory = memoryStorage({ [STORAGE_KEY]: JSON.stringify(manipulatedState) });
+  const fullStore = createProgressStore({ storage: memory });
+  
+  // Пытаемся добавить ещё одну цель на существующую тему — должна вернуть limit_reached
+  const result = fullStore.addGoal({ grade: 8, subjectId: 'math', topicId: 'fractions' });
+  assert.equal(result.changed, false);
+  assert.equal(result.reason, 'limit_reached');
 });
 
 test('профиль: класс сохраняется, недопустимый класс отклоняется', () => {

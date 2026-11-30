@@ -17,4 +17,5 @@ export const refusalMessage: Record<Refusal, string> = {
   not_started: 'Тема ещё не начата.',
   invalid_input: 'Не удалось сохранить: некорректные данные.',
   no_change: 'Изменений нет.',
+  limit_reached: 'Целей уже максимум. Достигни или удали одну из текущих.',
 };

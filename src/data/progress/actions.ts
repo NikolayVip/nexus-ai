@@ -12,7 +12,7 @@ export interface TopicRef {
   topicId: string;
 }
 
-export type Refusal = 'unknown_topic' | 'locked' | 'completed' | 'not_started' | 'invalid_input' | 'no_change';
+export type Refusal = 'unknown_topic' | 'locked' | 'completed' | 'not_started' | 'invalid_input' | 'no_change' | 'limit_reached';
 
 export type ActionResult = { changed: true; state: ProgressState } | { changed: false; reason: Refusal };
 
@@ -199,9 +199,10 @@ export function addGoal(state: ProgressState, ref: TopicRef, now: Date): ActionR
   const found = locate(state, ref);
   if (!found) return refuse('unknown_topic');
   if (found.topic.status === 'completed') return refuse('completed'); // цель уже достигнута
+  if (found.topic.status === 'locked') return refuse('locked'); // Task 6: цель на закрытую тему недопустима
   const id = `goal:${ref.grade}:${ref.subjectId}:${ref.topicId}`;
   if (state.goals.some((g) => g.id === id)) return refuse('no_change');
-  if (state.goals.length >= MAX_GOALS) return refuse('invalid_input');
+  if (state.goals.length >= MAX_GOALS) return refuse('limit_reached');
   return {
     changed: true,
     state: {
