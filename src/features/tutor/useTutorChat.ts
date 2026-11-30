@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import type { TutorProvider } from '../../types';
-import { createChatSession, type SendOutcome } from './chatSession';
+import { createChatSession, type SendOutcome, type ChatSession } from './chatSession';
 import type { LaunchCheck } from './selection';
 
 /** Подключает чат-сессию к React. При смене resetKey (см. chatResetKey) диалог начинается заново. */
 export function useTutorChat(provider: TutorProvider, launch: LaunchCheck, resetKey: string) {
-  const session = useMemo(() => createChatSession(provider), [provider]);
+  const sessionRef = useRef<ChatSession | null>(null);
+  if (sessionRef.current === null) sessionRef.current = createChatSession(provider);
+  const session = sessionRef.current;
   const state = useSyncExternalStore(session.subscribe, session.getState);
 
   useEffect(() => {
