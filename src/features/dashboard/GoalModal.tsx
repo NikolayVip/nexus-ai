@@ -20,7 +20,7 @@ export default function GoalModal({ isOpen, onClose }: GoalModalProps) {
 
   const selectedSubject = subjects.find((s) => s.id === selectedSubjectId);
   const availableTopics = selectedSubject
-    ? selectedSubject.topics.filter((t) => t.status !== 'completed')
+    ? selectedSubject.topics.filter((t) => t.status !== 'completed' && t.status !== 'locked')
     : [];
 
   const selectedTopic = availableTopics.find((t) => t.id === selectedTopicId);

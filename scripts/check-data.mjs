@@ -1485,15 +1485,15 @@ test('addGoal: limit_reached при превышении MAX_GOALS', () => {
   const { store } = newStore();
   // Создаём состояние с MAX_GOALS целями напрямую через хранилище
   const state = store.getState();
-  // Используем реальные темы математики
+  // Используем только доступные (не locked) темы математики
   const mathSubject = getSubjects(8, state).find((s) => s.id === 'math');
-  const mathTopics = mathSubject?.topics.map((t) => t.id) ?? ['fractions', 'roots', 'quadratic', 'inequalities', 'powers'];
+  const availableTopics = mathSubject?.topics.filter((t) => t.status !== 'locked').map((t) => t.id) ?? ['fractions'];
   const goals = Array.from({ length: MAX_GOALS }, (_, i) => ({
-    id: `goal:8:math:${mathTopics[i % mathTopics.length]}-${i}`,
+    id: `goal:8:math:${availableTopics[i % availableTopics.length]}-${i}`,
     kind: 'complete_topic',
     grade: 8,
     subjectId: 'math',
-    topicId: mathTopics[i % mathTopics.length],
+    topicId: availableTopics[i % availableTopics.length],
     createdAt: '2026-10-24T09:00:00.000Z',
   }));
   // Используем внутренний метод для установки состояния (в тестах можно манипулировать напрямую)
@@ -1506,6 +1506,27 @@ test('addGoal: limit_reached при превышении MAX_GOALS', () => {
   const result = fullStore.addGoal({ grade: 8, subjectId: 'math', topicId: 'fractions' });
   assert.equal(result.changed, false);
   assert.equal(result.reason, 'limit_reached');
+});
+
+test('reconcileWithContent: цели на закрытые темы удаляются', () => {
+  const { store } = newStore();
+  // Создаём цель на тему, которая станет закрытой после загрузки
+  const state = store.getState();
+  const goals = [{
+    id: 'goal:8:math:roots',
+    kind: 'complete_topic',
+    grade: 8,
+    subjectId: 'math',
+    topicId: 'roots',
+    createdAt: '2026-10-24T09:00:00.000Z',
+  }];
+  // roots - вторая тема математики, она закрыта по умолчанию
+  const manipulatedState = { ...state, goals };
+  const memory = memoryStorage({ [STORAGE_KEY]: JSON.stringify(manipulatedState) });
+  const fullStore = createProgressStore({ storage: memory });
+  
+  // Цель должна быть удалена при загрузке, так как тема закрыта
+  assert.equal(fullStore.getState().goals.length, 0);
 });
 
 test('профиль: класс сохраняется, недопустимый класс отклоняется', () => {

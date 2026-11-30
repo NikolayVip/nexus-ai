@@ -202,9 +202,16 @@ export function reconcileWithContent(state: ProgressState): { state: ProgressSta
   });
 
   const keptGoals = state.goals.filter((g) => {
-    const known = find(g.grade, g.subjectId, g.topicId) !== undefined;
-    if (!known) issues.push(`${g.subjectId}/${g.topicId}: цель отброшена, такой темы нет`);
-    return known;
+    const known = find(g.grade, g.subjectId, g.topicId);
+    if (!known) {
+      issues.push(`${g.subjectId}/${g.topicId}: цель отброшена, такой темы нет`);
+      return false;
+    }
+    if (known.status === 'locked') {
+      issues.push(`${g.subjectId}/${g.topicId}: цель отброшена, тема закрыта`);
+      return false;
+    }
+    return true;
   });
 
   const keptQuizAttempts = (state.quizAttempts ?? []).filter((r) => {
