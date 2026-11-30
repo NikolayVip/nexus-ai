@@ -1,0 +1,408 @@
+/* ============================================================
+   NEXUS AI — Progress Page
+   ============================================================ */
+
+.progress-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.progress-page-header {
+  margin-bottom: var(--space-2);
+}
+
+.progress-page-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.progress-page-subtitle {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+/* ---- Metrics Grid ---- */
+.progress-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.progress-metric {
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), var(--inner-glow);
+  transition: all var(--duration-fast);
+}
+
+.progress-metric:hover {
+  border-color: var(--border-default);
+  transform: translateY(-2px);
+}
+
+.progress-metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.progress-metric-value {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+
+.progress-metric-label {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* ---- Subject Progress List ---- */
+.progress-subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.progress-subject-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast);
+}
+
+.progress-subject-item:hover {
+  border-color: var(--border-default);
+  background: var(--surface-1);
+}
+
+.progress-subject-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.progress-subject-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-subject-name {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.progress-subject-meta {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.progress-subject-bar {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.progress-subject-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  text-align: right;
+  margin-top: var(--space-1);
+}
+
+/* ---- Week Activity ---- */
+.progress-week {
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), var(--inner-glow);
+}
+
+.progress-week-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.progress-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.progress-week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.progress-week-bar {
+  width: 100%;
+  height: 60px;
+  background: var(--surface-1);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-week-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transition: height var(--duration-slower) var(--ease-out);
+  min-height: 4px;
+}
+
+.progress-week-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--font-medium);
+}
+
+/* ---- Quiz History ---- */
+.progress-quiz-history {
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), var(--inner-glow);
+}
+
+.progress-quiz-history-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.quiz-history-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quiz-history-item:last-child {
+  border-bottom: none;
+}
+
+.quiz-history-score {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  min-width: 48px;
+}
+
+.quiz-history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-history-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+}
+
+.quiz-history-meta {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 1px;
+}
+
+.quiz-history-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+}
+
+/* ---- Insights ---- */
+.progress-insights {
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), var(--inner-glow);
+}
+
+.progress-insights-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.insight-item:last-child {
+  border-bottom: none;
+}
+
+.insight-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.insight-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ---- Backup ---- */
+.progress-backup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.progress-backup-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 900px) {
+  .progress-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .progress-subject-bar {
+    width: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .progress-page {
+    gap: var(--space-4);
+  }
+
+  .progress-metric {
+    padding: var(--space-4);
+  }
+
+  .progress-metric-value {
+    font-size: var(--text-2xl);
+  }
+
+  .progress-week, .progress-quiz-history, .progress-insights {
+    padding: var(--space-4);
+  }
+
+  .progress-backup {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .progress-backup-actions {
+    width: 100%;
+  }
+
+  .progress-backup-actions .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Compatibility ---- */
+.progress-page-header { margin-bottom: var(--space-2); }
+.progress-text-link { font-size: var(--text-sm); color: var(--accent); display: flex; align-items: center; gap: var(--space-1); }
+.progress-subject-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.progress-subject-item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); transition: all var(--duration-fast); }
+.progress-subject-item:hover { border-color: var(--border-default); background: var(--surface-1); }
+.progress-subject-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.progress-subject-info { flex: 1; min-width: 0; }
+.progress-subject-name { font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text-primary); margin-bottom: 2px; }
+.progress-subject-bar { width: 120px; flex-shrink: 0; }
+.progress-subject-value { font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--text-secondary); text-align: right; margin-top: var(--space-1); }
+.progress-goal-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.progress-goal-meta { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+.progress-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--space-8) var(--space-4); color: var(--text-tertiary); gap: var(--space-2); }
+.progress-empty .btn { margin-top: var(--space-3); }
+.progress-result-status { width: 32px; height: 32px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.progress-result-status.correct { background: var(--success-soft); color: var(--success); }
+.progress-result-status.incorrect { background: var(--error-soft); color: var(--error); }
+.progress-result-copy { flex: 1; min-width: 0; }
+.progress-result-copy strong { font-size: var(--text-sm); color: var(--text-primary); display: block; }
+.progress-result-copy small { font-size: var(--text-xs); color: var(--text-tertiary); }
+.progress-result-label { font-size: var(--text-xs); font-weight: var(--font-semibold); padding: 2px 8px; border-radius: var(--radius-full); }
+.progress-result-label.correct { background: var(--success-soft); color: var(--success); }
+.progress-result-label.incorrect { background: var(--error-soft); color: var(--error); }
+.quiz-history-list { display: flex; flex-direction: column; gap: 0; }
+.quiz-history-item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.quiz-history-item:last-child { border-bottom: none; }
+.quiz-history-score { font-size: var(--text-lg); font-weight: var(--font-bold); color: var(--text-primary); min-width: 48px; }
+.quiz-history-copy { flex: 1; min-width: 0; }
+.quiz-history-copy strong { font-size: var(--text-sm); color: var(--text-primary); display: block; }
+.quiz-history-copy small { font-size: var(--text-xs); color: var(--text-tertiary); }
+.quiz-history-time { font-size: var(--text-xs); color: var(--text-muted); }
+.insight-list { display: flex; flex-direction: column; gap: 0; }
+.insight-item { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.insight-item:last-child { border-bottom: none; }
+.insight-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+.insight-text { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-relaxed); }
+.insight-score { font-size: var(--text-sm); font-weight: var(--font-bold); padding: 2px 8px; border-radius: var(--radius-full); }
+.insight-score.needs-review { background: var(--warning-soft); color: var(--warning); }
+.insight-copy { flex: 1; min-width: 0; }
+.insight-copy strong { font-size: var(--text-sm); color: var(--text-primary); display: block; }
+.insight-copy small { font-size: var(--text-xs); color: var(--text-tertiary); }
+.insight-copy span { font-size: var(--text-xs); color: var(--text-tertiary); display: block; margin-top: 2px; }
+.insight-link { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); transition: all var(--duration-fast); }
+.insight-link:hover { color: var(--accent); background: var(--accent-soft); }
+.quiz-history-list li { list-style: none; }
+.insight-list li { list-style: none; }
+.progress-result-list li { list-style: none; }
