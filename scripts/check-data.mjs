@@ -1601,8 +1601,8 @@ test('в исходниках не осталось выдуманной ста�
   assert.deepEqual([...demo.matchAll(/export const (\w+)/g)].map((m) => m[1]), ['demoStudent']);
 
   const usingStorage = files.filter((f) => /window\.localStorage/.test(read(f)));
-  // ИСПРАВЛЕНО: теперь учитываем browserStore.ts
-  assert.deepEqual(usingStorage.sort(), ['src/data/progress/browserStore.ts', 'src/data/progress/storage.ts'].sort());
+  // Теперь только storage.ts напрямую обращается к window.localStorage; browserStore.ts использует getBrowserStorage()
+  assert.deepEqual(usingStorage.sort(), ['src/data/progress/storage.ts'].sort());
   for (const file of files) assert.ok(!/\blocalStorage\.(getItem|setItem|removeItem|clear)/.test(read(file)), `${file}: прямой доступ к localStorage`);
 
   // выдуманные значения старых демо-данных остались только в тестовой фикстуре
