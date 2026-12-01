@@ -10,6 +10,15 @@
   max-height: 800px;
 }
 
+/* Subject theming — applied via inline style on .tutor-page */
+.tutor-page {
+  --accent: var(--subject-accent);
+  --accent-soft: var(--subject-soft);
+  --accent-hover: var(--subject-accent);
+  --accent-20: color-mix(in srgb, var(--subject-accent) 20%, transparent);
+  --accent-contrast: #ffffff;
+}
+
 /* ---- Chat Panel ---- */
 .chat-panel {
   display: flex;

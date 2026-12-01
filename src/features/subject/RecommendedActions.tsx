@@ -10,14 +10,6 @@ const intentIcon: Record<TutorIntent, IconName> = {
   review: 'refresh',
 };
 
-const intentLabel: Record<TutorIntent, string> = {
-  continue: 'Продолжить',
-  practice: 'Практика',
-  learn: 'Новая тема',
-  review: 'Повторение',
-};
-void intentLabel;
-
 interface RecommendedActionsProps {
   subject: Subject;
   onStart: (request: TutorSessionRequest) => void;

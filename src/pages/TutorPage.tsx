@@ -35,7 +35,6 @@ export default function TutorPage() {
   const chat = useTutorChat(tutorProvider, launch, chatResetKey(launch));
 
   const style = subject ? ({ '--subject-accent': subject.accent, '--subject-soft': subject.accent2 || subject.accent } as CSSProperties) : undefined;
-  void style;
 
   const handleSubject = (subjectId: string) => setChosen(changeSubject(subjects, selection, subjectId));
   const handleTopic = (topicId: string) => {
@@ -87,7 +86,7 @@ export default function TutorPage() {
           <p className="muted">Для выбранного класса пока нет материалов.</p>
         </section>
       ) : (
-        <div className="tutor-page" style={{ height: 'auto', maxHeight: 'none', gridTemplateColumns: '320px 1fr' }}>
+        <div className="tutor-page" style={{ height: 'auto', maxHeight: 'none', gridTemplateColumns: '320px 1fr', ...style }}>
           <TutorContextPanel
             subjects={subjects}
             selection={selection}
