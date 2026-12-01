@@ -2,7 +2,7 @@ export type IconName =
   | 'home' | 'book' | 'spark' | 'tasks' | 'chart'
   | 'math' | 'physics' | 'pen' | 'globe' | 'landmark' | 'leaf' | 'shapes' | 'feather'
   | 'arrow' | 'flame' | 'clock' | 'check' | 'target'
-  | 'lock' | 'play' | 'refresh';
+  | 'lock' | 'play' | 'refresh' | 'trash';
 
 export type TopicStatus = 'completed' | 'in_progress' | 'available' | 'locked';
 
@@ -186,7 +186,7 @@ export interface RecommendedAction {
   description: string;
 }
 
-export type GoalStatus = 'active' | 'soon' | 'done';
+export type GoalStatus = 'active' | 'done';
 
 export interface Goal {
   id: string;

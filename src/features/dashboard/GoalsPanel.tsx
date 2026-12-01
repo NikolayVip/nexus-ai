@@ -7,7 +7,6 @@ import type { GoalStatus } from '../../types';
 
 const statusText: Record<GoalStatus, string> = {
   active: 'В процессе',
-  soon: 'Скоро срок',
   done: 'Выполнено',
 };
 
@@ -47,11 +46,10 @@ export default function GoalsPanel() {
                 {goal.title}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginTop: 'var(--space-2)' }}>
-                <span className="badge" style={{ background: goal.status === 'done' ? 'var(--success-soft)' : goal.status === 'soon' ? 'var(--warning-soft)' : 'var(--info-soft)', color: goal.status === 'done' ? 'var(--success)' : goal.status === 'soon' ? 'var(--warning)' : 'var(--info)' }}>
+                <span className="badge" style={{ background: goal.status === 'done' ? 'var(--success-soft)' : 'var(--info-soft)', color: goal.status === 'done' ? 'var(--success)' : 'var(--info)' }}>
                   {statusText[goal.status]}
                 </span>
                 <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>{goal.subject}</span>
-                {goal.deadline && <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>{goal.deadline}</span>}
               </div>
               <div style={{ marginTop: 'var(--space-2)' }}>
                 <ProgressBar value={goal.progress} label={goal.title} />
@@ -63,7 +61,7 @@ export default function GoalsPanel() {
               aria-label={`Удалить цель «${goal.title}»`}
               style={{ alignSelf: 'flex-start' }}
             >
-              <Icon name="refresh" size={14} />
+              <Icon name="trash" size={14} />
             </button>
           </li>
         ))}
