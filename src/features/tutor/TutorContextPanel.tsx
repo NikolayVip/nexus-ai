@@ -67,7 +67,7 @@ export default function TutorContextPanel({
 
       <div className="field">
         <span className="field-label" id="intent-label">Учебное действие</span>
-        <div className="intent-grid" role="radiogroup" aria-labelledby="intent-label">
+        <div className="intent-grid" role="group" aria-labelledby="intent-label">
           {intentOrder.map((intent) => {
             const enabled = allowedIntents.includes(intent);
             const active = selection.intent === intent;
@@ -75,8 +75,7 @@ export default function TutorContextPanel({
               <button
                 key={intent}
                 type="button"
-                role="radio"
-                aria-checked={active}
+                aria-pressed={active}
                 disabled={!enabled}
                 title={enabled ? undefined : 'Недоступно для выбранной темы'}
                 className={`tutor-intent-btn${active ? ' active' : ''}`}

@@ -8,6 +8,22 @@
   gap: var(--space-6);
 }
 
+.progress-columns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.progress-week-extra {
+  margin-top: var(--space-4);
+}
+
+.progress-subject-value-inline {
+  color: var(--text-tertiary);
+  font-weight: var(--font-regular);
+  margin-left: var(--space-2);
+}
+
 .progress-page-header {
   margin-bottom: var(--space-2);
 }

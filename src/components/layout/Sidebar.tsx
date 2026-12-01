@@ -2,14 +2,12 @@ import { NavLink } from 'react-router-dom';
 import { navItems } from '../../app/navigation';
 import { demoStudent } from '../../data/demo';
 import { useGrade } from '../../hooks/useGrade';
-import { formatGrade } from '../../utils/format';
-import { getAvailableGrades } from '../../data/subjects';
 import { progressStore } from '../../data/progress/browserStore';
 import Icon from '../ui/Icon';
+import GradeSelector from '../ui/GradeSelector';
 
 export default function Sidebar() {
   const grade = useGrade();
-  const availableGrades = getAvailableGrades();
 
   const handleGradeChange = (newGrade: number) => {
     progressStore.setGrade(newGrade);
@@ -65,18 +63,7 @@ export default function Sidebar() {
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>демо-аккаунт</div>
           </div>
         </div>
-        <select
-          className="grade-selector"
-          value={grade}
-          onChange={(e) => handleGradeChange(Number(e.target.value))}
-          aria-label="Выбрать класс"
-        >
-          {availableGrades.map((g) => (
-            <option key={g} value={g}>
-              {formatGrade(g)}
-            </option>
-          ))}
-        </select>
+        <GradeSelector value={grade} onChange={handleGradeChange} />
       </div>
     </aside>
   );

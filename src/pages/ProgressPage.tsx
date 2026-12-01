@@ -85,16 +85,16 @@ export default function ProgressPage() {
 
       <section className="progress-week">
         <div className="progress-section-heading"><div><span className="eyebrow">РЕГУЛЯРНОСТЬ</span><h2>Последние 7 дней</h2></div><span className="badge">{week.filter((day) => day.studied).length} из 7 дней</span></div>
-        <div className="progress-week-grid" style={{ gridTemplateColumns: 'repeat(7, 1fr)' }}>{week.map((day) => <div className="progress-week-day" key={day.dayKey} aria-label={`${dateLabel(day.dayKey)}: ${day.studied ? 'занимался' : 'занятий не было'}`}><div className="progress-week-bar"><div className="progress-week-fill" style={{ height: day.studied ? '100%' : '4%' }} /></div><span>{weekday.format(day.date).replace('.', '')}</span><small>{day.date.getDate()}</small></div>)}</div>
+        <div className="progress-week-grid">{week.map((day) => <div className="progress-week-day" key={day.dayKey} aria-label={`${dateLabel(day.dayKey)}: ${day.studied ? 'занимался' : 'занятий не было'}`}><div className="progress-week-bar"><div className="progress-week-fill" style={{ height: day.studied ? '100%' : '4%' }} /></div><span>{weekday.format(day.date).replace('.', '')}</span><small>{day.date.getDate()}</small></div>)}</div>
         <p className="muted progress-note">День отмечается, когда ты занимаешься с репетитором или выполняешь учебное действие. Время занятий приложение пока не измеряет.</p>
       </section>
 
-      <section className="progress-week" style={{ marginTop: 'var(--space-4)' }}>
+      <section className="progress-week progress-week-extra">
         <div className="progress-section-heading"><div><span className="eyebrow">ПО ПРЕДМЕТАМ</span><h2>Учебный прогресс</h2></div><Link className="progress-text-link" to="/">Все предметы <Icon name="arrow" size={15} /></Link></div>
-        {subjects.length ? <div className="progress-subject-list">{subjects.map((subject) => <div className="progress-subject-item" key={subject.id}><div className="progress-subject-icon" style={{ background: `${subject.accent}22`, color: subject.accent }}><Icon name={subject.icon} size={19} /></div><div className="progress-subject-info"><div className="progress-subject-name">{subject.name} <span style={{ color: 'var(--text-tertiary)', fontWeight: 'var(--font-regular)', marginLeft: 'var(--space-2)' }}>{subject.progress}%</span></div><ProgressBar value={subject.progress} label={`Прогресс по предмету ${subject.name}`} /><small>{subject.lessonsDone} из {subject.lessonsTotal} уроков отмечено</small></div></div>)}</div> : <p className="muted">Предметы пока не найдены.</p>}
+        {subjects.length ? <div className="progress-subject-list">{subjects.map((subject) => <div className="progress-subject-item" key={subject.id}><div className="progress-subject-icon" style={{ background: `${subject.accent}22`, color: subject.accent }}><Icon name={subject.icon} size={19} /></div><div className="progress-subject-info"><div className="progress-subject-name">{subject.name} <span className="progress-subject-value-inline">{subject.progress}%</span></div><ProgressBar value={subject.progress} label={`Прогресс по предмету ${subject.name}`} /><small>{subject.lessonsDone} из {subject.lessonsTotal} уроков отмечено</small></div></div>)}</div> : <p className="muted">Предметы пока не найдены.</p>}
       </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)' }}>
+      <div className="progress-columns-grid">
         <section className="goals-panel">
           <div className="progress-section-heading">
             <div><span className="eyebrow">ФОКУС</span><h2>Мои цели</h2></div>
@@ -106,19 +106,19 @@ export default function ProgressPage() {
             <ul className="goals-list">
               {goals.map((goal) => (
                 <li key={goal.id}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)' }}>
+                  <div className="progress-goal-top">
                     <strong>{goal.title}</strong>
                     <span>{goal.progress}%</span>
                   </div>
                   <ProgressBar value={goal.progress} label={`Цель: ${goal.title}`} />
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginTop: 'var(--space-2)' }}>
+                  <div className="progress-goal-meta">
                     <small className="muted">{goal.subject} · {goal.status === 'done' ? 'Выполнена' : 'В процессе'}</small>
                     <button
                       className="btn btn-ghost btn-sm btn-icon"
                       onClick={() => progressStore.removeGoal(goal.id)}
                       aria-label={`Удалить цель «${goal.title}»`}
                     >
-                      <Icon name="refresh" size={14} />
+                      <Icon name="trash" size={14} />
                     </button>
                   </div>
                 </li>

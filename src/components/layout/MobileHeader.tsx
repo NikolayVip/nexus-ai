@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { useGrade } from '../../hooks/useGrade';
-import { getAvailableGrades } from '../../data/subjects';
-import { formatGrade } from '../../utils/format';
 import { navItems } from '../../app/navigation';
 import { progressStore } from '../../data/progress/browserStore';
 import Icon from '../ui/Icon';
+import GradeSelector from '../ui/GradeSelector';
 
 export default function MobileHeader() {
   const grade = useGrade();
-  const availableGrades = getAvailableGrades();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleGradeChange = (newGrade: number) => {
@@ -23,19 +21,7 @@ export default function MobileHeader() {
         <span className="mobile-header-title">Nexus AI</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-        <select
-          className="grade-selector"
-          style={{ width: 'auto', minWidth: 100, padding: 'var(--space-1) var(--space-2)', fontSize: 'var(--text-xs)' }}
-          value={grade}
-          onChange={(e) => handleGradeChange(Number(e.target.value))}
-          aria-label="Выбрать класс"
-        >
-          {availableGrades.map((g) => (
-            <option key={g} value={g}>
-              {formatGrade(g)}
-            </option>
-          ))}
-        </select>
+        <GradeSelector value={grade} onChange={handleGradeChange} />
         <button
           className="btn btn-ghost btn-sm btn-icon"
           onClick={() => setMenuOpen(!menuOpen)}

@@ -307,6 +307,7 @@
 
 /* ---- Goals Panel ---- */
 .goals-panel {
+  --delay: 300ms;
   padding: var(--space-6);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -319,6 +320,33 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-4);
+}
+
+.goals-panel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.goal-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-item-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.goal-item-progress {
+  margin-top: var(--space-2);
+}
+
+.goal-item-subject {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
 }
 
 .goals-list {

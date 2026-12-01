@@ -14,14 +14,10 @@ export default function GoalsPanel() {
   const goals = useGoals();
 
   return (
-    <section
-      className="goals-panel reveal"
-      style={{ '--delay': '300ms' } as React.CSSProperties}
-      aria-labelledby="goals-title"
-    >
+    <section className="goals-panel reveal" aria-labelledby="goals-title">
       <div className="goals-panel-header">
         <h2 id="goals-title" className="section-title">Текущие цели</h2>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+        <div className="goals-panel-header-actions">
           <span className="badge badge-new">
             <Icon name="target" size={14} />
             {goals.filter((g) => g.status !== 'done').length} активных
@@ -41,17 +37,17 @@ export default function GoalsPanel() {
             <div className={`goal-item-checkbox ${goal.status === 'done' ? 'checked' : ''}`}>
               {goal.status === 'done' && <Icon name="check" size={12} />}
             </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="goal-item-text" style={{ textDecoration: goal.status === 'done' ? 'line-through' : 'none', color: goal.status === 'done' ? 'var(--text-muted)' : 'var(--text-secondary)' }}>
+            <div className="goal-item-body">
+              <div className={`goal-item-text${goal.status === 'done' ? ' done' : ''}`}>
                 {goal.title}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginTop: 'var(--space-2)' }}>
-                <span className="badge" style={{ background: goal.status === 'done' ? 'var(--success-soft)' : 'var(--info-soft)', color: goal.status === 'done' ? 'var(--success)' : 'var(--info)' }}>
+              <div className="goal-item-meta">
+                <span className={`badge ${goal.status === 'done' ? 'badge-complete' : 'badge-active'}`}>
                   {statusText[goal.status]}
                 </span>
-                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>{goal.subject}</span>
+                <span className="goal-item-subject">{goal.subject}</span>
               </div>
-              <div style={{ marginTop: 'var(--space-2)' }}>
+              <div className="goal-item-progress">
                 <ProgressBar value={goal.progress} label={goal.title} />
               </div>
             </div>
@@ -59,7 +55,6 @@ export default function GoalsPanel() {
               className="btn btn-ghost btn-sm btn-icon"
               onClick={() => progressStore.removeGoal(goal.id)}
               aria-label={`Удалить цель «${goal.title}»`}
-              style={{ alignSelf: 'flex-start' }}
             >
               <Icon name="trash" size={14} />
             </button>
