@@ -45,8 +45,8 @@ export default function Icon({ name, size = 20, className }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {paths[name].map((d) => (
-        <path key={d} d={d} />
+      {paths[name].map((d, i) => (
+        <path key={`${name}-${i}`} d={d} />
       ))}
     </svg>
   );
