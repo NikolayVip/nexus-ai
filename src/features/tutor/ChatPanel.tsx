@@ -48,16 +48,6 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
               <>
                 <h3 className="chat-empty-title">Начнём с квадратных корней?</h3>
                 <p className="chat-empty-subtitle">Выбрана тема «{launch.topic.title}». Задайте вопрос или начните занятие с репетитором.</p>
-                <div className="chat-empty-actions">
-                  <button type="button" className="btn btn-primary btn-sm" onClick={() => onSend(null)}>
-                    <Icon name="play" size={14} />
-                    Начать занятие
-                  </button>
-                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSend('Объясни тему простыми словами')}>
-                    <Icon name="book" size={14} />
-                    Объяснить тему
-                  </button>
-                </div>
               </>
             ) : (
               <>
@@ -105,6 +95,21 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
       </div>
 
       <Composer blocked={!launch.ok} busy={state.status === 'waiting'} onSubmit={onSend} />
+
+      <div className="tutor-quick-actions">
+        <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill" onClick={() => onSend('Объясни тему простыми словами')}>
+          <Icon name="book" size={14} />
+          Объясни тему
+        </button>
+        <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill" onClick={() => onSend('Дай подсказку к задаче')}>
+          <Icon name="target" size={14} />
+          Дай подсказку
+        </button>
+        <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill" onClick={() => onSend('Мне непонятно')}>
+          <Icon name="refresh" size={14} />
+          Мне непонятно
+        </button>
+      </div>
     </section>
   );
 }

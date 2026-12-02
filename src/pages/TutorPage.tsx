@@ -2,6 +2,8 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { progressStore } from '../data/progress/browserStore';
 import ChatPanel from '../features/tutor/ChatPanel';
+import ThemeModal from '../features/tutor/ThemeModal';
+import Icon from '../components/ui/Icon';
 import {
   changeIntent,
   changeSubject,
@@ -13,8 +15,7 @@ import {
   reconcileSelection,
   type TutorSelection,
 } from '../features/tutor/selection';
-import { refusalMessage, shouldRecordStudy } from '../features/tutor/studyEvents';
-import TutorContextPanel from '../features/tutor/TutorContextPanel';
+import { shouldRecordStudy } from '../features/tutor/studyEvents';
 import '../features/tutor/tutor.css';
 import { useTutorChat } from '../features/tutor/useTutorChat';
 import { useGrade } from '../hooks/useGrade';
@@ -27,8 +28,9 @@ export default function TutorPage() {
   const subjects = useSubjects();
   const [params] = useSearchParams();
   const [chosen, setChosen] = useState<TutorSelection>(() => initialSelection(subjects, readPreferred(params)));
+  const [isStarted, setIsStarted] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Прогресс может измениться (урок отмечен, другая вкладка сохранила данные): выбор приводится к правилам.
   const selection = useMemo(() => reconcileSelection(subjects, chosen), [subjects, chosen]);
   const subject = subjects.find((s) => s.id === selection.subjectId);
   const launch = useMemo(() => checkLaunch(subjects, selection), [subjects, selection]);
@@ -44,7 +46,6 @@ export default function TutorPage() {
     if (subject) setChosen(changeIntent(subject, selection, intent));
   };
 
-  // Занятием считается только принятое сообщение ученика; сам по себе чат прогресс не меняет.
   const handleSend = (text: string | null) => {
     const outcome = chat.send(text);
     if (launch.ok && shouldRecordStudy(text, outcome)) {
@@ -53,52 +54,117 @@ export default function TutorPage() {
     return outcome;
   };
 
-  // Единственное действие, меняющее число уроков: ученик сам подтвердил, что прошёл урок.
-  const handleCompleteLesson = (): string | null => {
-    if (!launch.ok) return launch.message;
-    const result = progressStore.completeLesson({ grade, subjectId: launch.request.subjectId, topicId: launch.request.topicId });
-    return result.changed ? null : refusalMessage[result.reason];
-  };
+  const isLaunchOk = launch.ok;
+  const topicTitle = isLaunchOk ? launch.topic.title : '';
+  const lessonsDone = isLaunchOk ? launch.topic.lessonsDone : 0;
+  const lessonsTotal = isLaunchOk ? launch.topic.lessonsTotal : 0;
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-      <section className="chat-panel reveal" style={{ '--delay': '0ms', maxWidth: '100%' } as CSSProperties}>
-        <div className="chat-header">
-          <div className="chat-header-avatar">AI</div>
-          <div className="chat-header-info">
-            <div className="chat-header-title">ИИ-репетитор</div>
-            <div className="chat-header-subtitle">Выберите предмет, тему и действие, затем задайте вопрос</div>
+  const handleStart = () => setIsStarted(true);
+  const handleFinish = () => setIsStarted(false);
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  // ============================================================
+  // СОСТОЯНИЕ 1 — «СТАРТУЕМ» (диалог ещё не начат)
+  // ============================================================
+  if (!isStarted) {
+    return (
+      <div className="tutor-immersive tutor-immersive-start" style={style}>
+        <div className="tutor-immersive-backdrop">
+          <div className="tutor-immersive-card">
+            <span className="tutor-immersive-pill">ИИ-РЕПЕТИТОР</span>
+            <h1 className="tutor-immersive-title">
+              Давай займёмся {topicTitle || 'квадратными корнями'}
+            </h1>
+            <p className="tutor-immersive-subtitle">Разберём тему шаг за шагом — в своём темпе</p>
+            <p className="tutor-demo-note" role="note" style={{ marginTop: 'var(--space-2)', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+              <span className="badge badge-soon">Демо</span>
+              {' '}Демонстрационный режим: ответы собираются по заготовленным шаблонам с учётом выбранной темы. Настоящая языковая модель пока не подключена.
+            </p>
+            <button type="button" className="btn btn-primary tutor-immersive-btn" onClick={handleStart} disabled={!isLaunchOk}>
+              {isLaunchOk ? (lessonsDone > 0 ? 'Продолжить занятие' : 'Начать занятие') : 'Выберите тему и действие'}
+            </button>
+            <div className="tutor-immersive-meta">
+              <span className="tutor-immersive-meta-subject">{subject?.name || 'Математика'} · {lessonsDone} из {lessonsTotal} уроков</span>
+              <a href="#" className="tutor-immersive-meta-change" onClick={(e) => { e.preventDefault(); handleOpenModal(); }}>
+                Сменить тему
+              </a>
+            </div>
+            {isLaunchOk && lessonsDone > 0 && (
+              <div className="tutor-immersive-progress">
+                <div className="progress progress-sm">
+                  <div className="progress-fill" style={{ width: `${Math.round((lessonsDone / lessonsTotal) * 100)}%` }} />
+                </div>
+                <span className="tutor-immersive-progress-text">{lessonsDone} из {lessonsTotal} уроков пройдено</span>
+              </div>
+            )}
           </div>
         </div>
-        <div style={{ padding: 'var(--space-4) var(--space-5)' }}>
-          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 'var(--leading-relaxed)' }}>
-            Репетитор объяснит тему, подскажет, с чего начать задачу, поможет проверить решение и разобрать ошибку.
-          </p>
-          <p className="tutor-demo-note" role="note" style={{ marginTop: 'var(--space-2)', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
-            <span className="badge badge-soon">Демо</span>
-            {' '}Демонстрационный режим: ответы собираются по заготовленным шаблонам с учётом выбранной темы. Настоящая языковая модель пока не подключена.
-          </p>
-        </div>
-      </section>
 
-      {subjects.length === 0 ? (
-        <section className="card panel">
-          <p className="muted">Для выбранного класса пока нет материалов.</p>
-        </section>
-      ) : (
-        <div className="tutor-page" style={{ height: 'auto', maxHeight: 'none', gridTemplateColumns: '320px 1fr', ...style }}>
-          <TutorContextPanel
+        {isModalOpen && (
+          <ThemeModal
             subjects={subjects}
             selection={selection}
             launch={launch}
             onSubject={handleSubject}
             onTopic={handleTopic}
             onIntent={handleIntent}
-            onCompleteLesson={handleCompleteLesson}
+            onClose={handleCloseModal}
+            onStart={handleStart}
           />
+        )}
+      </div>
+    );
+  }
+
+  // ============================================================
+  // СОСТОЯНИЕ 2 — «ЗАНЯТИЕ» (диалог начат)
+  // ============================================================
+  return (
+    <div className="tutor-immersive tutor-immersive-session" style={style}>
+      <aside className="tutor-immersive-sidebar">
+        <div className="tutor-immersive-sidebar-brand">
+          <Icon name="spark" size={24} />
+        </div>
+        <button type="button" className="tutor-immersive-sidebar-close" onClick={handleFinish} aria-label="Завершить занятие">
+          <Icon name="arrow" size={20} />
+        </button>
+      </aside>
+
+      <main className="tutor-immersive-main">
+        <header className="tutor-immersive-header">
+          <div className="tutor-immersive-header-left">
+            <span className="tutor-immersive-header-pill">{subject?.name || 'Предмет'}</span>
+            <h2 className="tutor-immersive-header-title">{topicTitle}</h2>
+            <span className="tutor-immersive-header-progress">Урок {lessonsDone + 1} из {lessonsTotal}</span>
+          </div>
+          <button type="button" className="btn btn-secondary tutor-immersive-header-finish" onClick={handleFinish}>
+            Завершить занятие
+          </button>
+        </header>
+
+        <div className="tutor-immersive-chat">
           <ChatPanel launch={launch} state={chat.state} onSend={handleSend} onRetry={chat.retry} onReset={chat.reset} />
         </div>
-      )}
+
+        <div className="tutor-immersive-quick">
+          <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill">
+            <Icon name="book" size={14} /> Объясни тему
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill">
+            <Icon name="target" size={14} /> Дай подсказку
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm tutor-quick-pill">
+            <Icon name="refresh" size={14} /> Мне непонятно
+          </button>
+        </div>
+
+        <div className="tutor-immersive-context">
+          <button type="button" className="btn btn-ghost btn-sm tutor-context-btn" aria-label="Контекст занятия">
+            <Icon name="shapes" size={18} />
+          </button>
+        </div>
+      </main>
     </div>
   );
 }
