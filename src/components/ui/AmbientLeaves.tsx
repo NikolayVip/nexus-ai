@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
 
 const LEAF_CONFIG = [
-  { size: 32, left: '3%', top: '10%', duration: '42s', delay: '0s', color: 'accent', opacity: '0.10', sway: '12px', rotate: '6deg' },
-  { size: 48, left: '94%', top: '8%', duration: '52s', delay: '4s', color: 'accent-soft', opacity: '0.13', sway: '18px', rotate: '-9deg' },
-  { size: 40, left: '8%', top: '70%', duration: '46s', delay: '14s', color: 'accent-soft', opacity: '0.11', sway: '14px', rotate: '-5deg' },
-  { size: 64, left: '92%', top: '60%', duration: '56s', delay: '9s', color: 'accent', opacity: '0.16', sway: '22px', rotate: '11deg' },
-  { size: 36, left: '4%', top: '40%', duration: '38s', delay: '2s', color: 'accent-soft', opacity: '0.12', sway: '10px', rotate: '-7deg' },
+  { size: 40, left: '3%', top: '10%', duration: '42s', delay: '0s', color: 'accent', opacity: '0.18', sway: '12px', rotate: '6deg' },
+  { size: 60, left: '94%', top: '8%', duration: '52s', delay: '4s', color: 'accent', opacity: '0.22', sway: '18px', rotate: '-9deg' },
+  { size: 50, left: '8%', top: '70%', duration: '46s', delay: '14s', color: 'accent', opacity: '0.20', sway: '14px', rotate: '-5deg' },
+  { size: 80, left: '92%', top: '60%', duration: '56s', delay: '9s', color: 'accent', opacity: '0.30', sway: '22px', rotate: '11deg' },
+  { size: 45, left: '4%', top: '40%', duration: '38s', delay: '2s', color: 'accent', opacity: '0.24', sway: '10px', rotate: '-7deg' },
 ];
 
 const leafStyle = (config: typeof LEAF_CONFIG[number]): CSSProperties => ({
@@ -15,6 +15,7 @@ const leafStyle = (config: typeof LEAF_CONFIG[number]): CSSProperties => ({
   width: config.size,
   height: config.size,
   animation: `drift ${config.duration} ${config.delay} linear infinite`,
+  filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06))',
 });
 
 export default function AmbientLeaves({ className = '' }: { className?: string }) {
