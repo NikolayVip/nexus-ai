@@ -53,30 +53,30 @@ export default function WelcomeHero() {
         </p>
 
         <div className="hero-actions">
-          <Link to="/tutor" className="btn btn-primary">
+          <Link to="/tutor" className="btn btn-primary btn-hero">
             <Icon name="spark" size={18} />
             Спросить ИИ-репетитора
             <Icon name="arrow" size={18} />
           </Link>
-          <div className="welcome-stats">
-            <div className="stat-pill">
-              <div className="stat-pill-icon">
-                <Icon name="flame" size={18} />
-              </div>
-              <div>
-                <div className="stat-pill-value">{streak > 0 ? streak : '—'}</div>
-                <div className="stat-pill-label">{streak > 0 ? `${daysWord(streak)} подряд` : 'Серия начнётся'}</div>
-              </div>
-            </div>
-            <div className="stat-pill">
-              <div className="stat-pill-icon">
-                <Icon name="check" size={18} />
-              </div>
-              <div>
-                <div className="stat-pill-value">{lessonsDone}</div>
-                <div className="stat-pill-label">{lessonsWord(lessonsDone)} пройдено</div>
-              </div>
-            </div>
+        </div>
+      </div>
+      <div className="welcome-stats">
+        <div className="stat-pill">
+          <div className="stat-pill-icon">
+            <Icon name="flame" size={18} />
+          </div>
+          <div>
+            <div className="stat-pill-value">{streak > 0 ? streak : '—'}</div>
+            <div className="stat-pill-label">{streak > 0 ? `${daysWord(streak)} подряд` : 'Серия начнётся'}</div>
+          </div>
+        </div>
+        <div className="stat-pill">
+          <div className="stat-pill-icon">
+            <Icon name="check" size={18} />
+          </div>
+          <div>
+            <div className="stat-pill-value">{lessonsDone}</div>
+            <div className="stat-pill-label">{lessonsWord(lessonsDone)} пройдено</div>
           </div>
         </div>
       </div>

@@ -230,9 +230,9 @@
 
 .progress-week-bar {
   width: 100%;
-  height: 60px;
+  height: 40px;
   background: var(--surface-1);
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   position: relative;
   overflow: hidden;
 }
@@ -242,10 +242,14 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--success);
-  border-radius: var(--radius-sm);
+  background: var(--border-default);
+  border-radius: 6px 6px 0 0;
   transition: height var(--duration-slower) var(--ease-out);
   min-height: 4px;
+}
+
+.progress-week-fill.active {
+  background: var(--accent);
 }
 
 .progress-week-label {

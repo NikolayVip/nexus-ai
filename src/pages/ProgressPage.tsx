@@ -72,7 +72,7 @@ export default function ProgressPage() {
 
       <section className="progress-backup" aria-label="Резервное копирование прогресса">
         <div><span className="eyebrow">ТВОИ ДАННЫЕ</span><h2>Сохранение и резервная копия</h2><p className="muted">Прогресс автоматически хранится в этом браузере. Чтобы не потерять его при очистке данных или смене устройства, скачай резервную копию.</p></div>
-        <div className="progress-backup-actions"><button type="button" className="btn btn-primary" onClick={exportBackup}>Скачать копию</button><button type="button" className="btn btn-ghost" onClick={() => backupInput.current?.click()}>Восстановить копию</button><input ref={backupInput} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
+        <div className="progress-backup-actions"><button type="button" className="btn btn-primary" style={{ height: 44 }} onClick={exportBackup}>Скачать копию</button><button type="button" className="btn btn-secondary" style={{ height: 44 }} onClick={() => backupInput.current?.click()}>Восстановить копию</button><input ref={backupInput} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
         {backupMessage && <p className="backup-message" role="status">{backupMessage}</p>}
       </section>
 
@@ -106,7 +106,7 @@ export default function ProgressPage() {
       <section className="progress-week">
         <div className="progress-section-heading"><div><span className="eyebrow">РЕГУЛЯРНОСТЬ</span><h2>Последние 7 дней</h2></div><span className="badge">{week.filter((day) => day.studied).length} из 7 дней</span></div>
         <div className="pill-toggle"><button className="active">Неделя</button><button>Месяц</button></div>
-        <div className="progress-week-grid">{week.map((day) => <div className="progress-week-day" key={day.dayKey} aria-label={`${dateLabel(day.dayKey)}: ${day.studied ? 'занимался' : 'занятий не было'}`}><div className="progress-week-bar"><div className="progress-week-fill" style={{ height: day.studied ? '100%' : '4%' }} /></div><span>{weekday.format(day.date).replace('.', '')}</span><small>{day.date.getDate()}</small></div>)}</div>
+        <div className="progress-week-grid">{week.map((day) => <div className="progress-week-day" key={day.dayKey} aria-label={`${dateLabel(day.dayKey)}: ${day.studied ? 'занимался' : 'занятий не было'}`}><div className="progress-week-bar"><div className={`progress-week-fill ${day.studied ? 'active' : ''}`} style={{ height: day.studied ? '100%' : '4%' }} /></div><span>{weekday.format(day.date).replace('.', '')}</span><small>{day.date.getDate()}</small></div>)}</div>
         <p className="muted progress-note">День отмечается, когда ты занимаешься с репетитором или выполняешь учебное действие. Время занятий приложение пока не измеряет.</p>
       </section>
 
