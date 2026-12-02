@@ -89,19 +89,20 @@ body {
 }
 
 /* ---- Typography ---- */
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
+  font-family: 'Playfair Display', var(--font-serif);
   font-weight: var(--font-semibold);
   line-height: var(--leading-snug);
   color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
 }
 
-h1 { font-size: var(--text-3xl); font-weight: var(--font-bold); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
-h5 { font-size: var(--text-md); }
-h6 { font-size: var(--text-base); }
+h1 { font-size: var(--text-3xl); font-weight: 700; }
+h2 { font-size: var(--text-2xl); font-weight: 600; }
+h3 { font-size: var(--text-xl); font-weight: 600; }
+h4 { font-size: var(--text-lg); font-weight: var(--font-semibold); }
+h5 { font-size: var(--text-md); font-weight: var(--font-semibold); }
+h6 { font-size: var(--text-base); font-weight: var(--font-semibold); }
 
 p { color: var(--text-secondary); line-height: var(--leading-relaxed); }
 
@@ -150,22 +151,22 @@ a:hover { color: var(--accent-hover); }
   pointer-events: none;
 }
 
-/* Primary — тёмная пилюля */
+/* Primary — тёмно-зелёная пилюля, сплошной цвет */
 .btn-primary {
-  background: #1C1B17;
-  color: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 2px 6px rgba(30, 59, 47, 0.18);
 }
 
 .btn-primary:hover {
-  background: #2A2823;
+  background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  box-shadow: 0 4px 10px rgba(30, 59, 47, 0.22);
 }
 
 .btn-primary:active {
   transform: translateY(0);
-  background: #3A3833;
+  background: var(--accent-active);
 }
 
 /* Secondary — прозрачная с рамкой */
@@ -241,18 +242,20 @@ a:hover { color: var(--accent-hover); }
 /* ---- Cards ---- */
 .card {
   background: var(--bg-card);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  box-shadow: none;
-  transition: border-color var(--duration-normal), transform var(--duration-fast);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--duration-normal), transform var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-default);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-elevated {
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-outlined {

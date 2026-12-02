@@ -5,44 +5,48 @@
 
 :root {
   /* ---- Base / Background (тёплая кремовая) ---- */
-  --bg-deep:       #F7F3EA;
-  --bg-base:       #F7F3EA;
+  --bg-deep:       #F6F0E6;
+  --bg-base:       #F3EEE3;
   --bg-elevated:   #FFFFFF;
-  --bg-overlay:    rgba(247, 243, 234, 0.92);
-  --bg-card:       #FFFFFF;
-  --bg-hover:      #FAF8F3;
+  --bg-overlay:    rgba(246, 240, 230, 0.92);
+  --bg-card:       #FAF7F0;
+  --bg-hover:      #F1EBDD;
 
   /* ---- Surfaces ---- */
-  --surface-1:     rgba(0, 0, 0, 0.04);
-  --surface-2:     rgba(0, 0, 0, 0.06);
-  --surface-3:     rgba(0, 0, 0, 0.09);
-  --surface-hover: rgba(0, 0, 0, 0.08);
+  --surface-1:     rgba(0, 0, 0, 0.03);
+  --surface-2:     rgba(0, 0, 0, 0.05);
+  --surface-3:     rgba(0, 0, 0, 0.08);
+  --surface-hover: rgba(0, 0, 0, 0.06);
 
   /* ---- Borders ---- */
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-default: rgba(0, 0, 0, 0.10);
-  --border-strong: rgba(0, 0, 0, 0.18);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-default: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.14);
   --border-focus:  var(--accent);
 
   /* ---- Text ---- */
-  --text-primary:   #1C1B17;
+  --text-primary:   #2E2B24;
   --text-secondary: #6E6A5F;
   --text-tertiary:  #A69F8F;
   --text-muted:     #C4C0B0;
   --text-disabled:  #E5E0D5;
-  --text-inverse:   #F7F3EA;
+  --text-inverse:   #F6F0E6;
 
-  /* ---- Brand Accent — яркий зелёный (Brilliant-подобный) ---- */
-  --accent:        #4C9A2A;
-  --accent-hover:  #3D7E22;
-  --accent-active: #2E5B1B;
-  --accent-soft:   rgba(76, 154, 42, 0.12);
-  --accent-glow:   rgba(76, 154, 42, 0.2);
-  --accent-contrast: #1C1B17;
+  /* ---- Brand Accent — глубокий тёмно-зелёный ---- */
+  --accent:        #1E3B2F;
+  --accent-hover:  #24423A;
+  --accent-active: #162B20;
+  --accent-soft:   #7A9B6D;
+  --accent-glow:   rgba(30, 59, 47, 0.15);
+  --accent-contrast: #F6F0E6;
+
+  /* ---- Золотистый деталь-акцент ---- */
+  --accent-gold:   #C8A24B;
+  --accent-gold-soft: rgba(200, 162, 75, 0.15);
 
   /* ---- Success (единственный яркий цвет на экране, кроме предметных акцентов) ---- */
-  --success:       #4C9A2A;
-  --success-soft:  rgba(76, 154, 42, 0.12);
+  --success:       #1E3B2F;
+  --success-soft:  rgba(30, 59, 47, 0.12);
 
   /* ---- Semantic (тёплый персиково-кремовый для ошибок) ---- */
   --warning:       #F59E0B;
@@ -76,6 +80,7 @@
 
   /* ---- Typography ---- */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
 
   --text-xs:    0.70rem;

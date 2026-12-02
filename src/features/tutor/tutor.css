@@ -552,7 +552,6 @@
    Используется и на главной, и в репетиторе — без копипасты
    ============================================================ */
 .btn-gradient {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
   color: var(--accent-contrast);
   border: none;
   position: relative;
