@@ -2,11 +2,16 @@ import { useState } from 'react';
 import { useGrade } from '../../hooks/useGrade';
 import { navItems } from '../../app/navigation';
 import { progressStore } from '../../data/progress/browserStore';
+import { useProgressState } from '../../hooks/useProgress';
+import { computeStreak } from '../../data/progress/selectors';
 import Icon from '../ui/Icon';
 import GradeSelector from '../ui/GradeSelector';
 
 export default function MobileHeader() {
   const grade = useGrade();
+  const progress = useProgressState();
+  const today = new Date();
+  const streak = computeStreak(progress.studyDays, today);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleGradeChange = (newGrade: number) => {
@@ -20,8 +25,12 @@ export default function MobileHeader() {
         <div className="mobile-header-logo-mark">N</div>
         <span className="mobile-header-title">Nexus AI</span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+      <div className="mobile-header-actions">
         <GradeSelector value={grade} onChange={handleGradeChange} />
+        <div className="mobile-header-streak">
+          <span className="mobile-header-streak-icon">🔥</span>
+          <span className="mobile-header-streak-text">{streak} дн.</span>
+        </div>
         <button
           className="btn btn-ghost btn-sm btn-icon"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -32,12 +41,12 @@ export default function MobileHeader() {
         </button>
       </div>
       {menuOpen && (
-        <div className="mobile-menu-overlay" onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(5,6,10,0.8)', zIndex: 200, display: 'flex', alignItems: 'flex-end' }}>
-          <nav className="mobile-menu" onClick={(e) => e.stopPropagation()} style={{ width: '100%', background: 'var(--bg-overlay)', borderRadius: 'var(--radius-lg) var(--radius-lg) 0 0', padding: 'var(--space-5)', maxHeight: '70vh', overflow: 'auto' }}>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+        <div className="mobile-menu-overlay" onClick={() => setMenuOpen(false)}>
+          <nav className="mobile-menu" onClick={(e) => e.stopPropagation()}>
+            <ul className="mobile-menu-list">
               {navItems.filter(i => i.to).map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.to}`} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', borderRadius: 'var(--radius-sm)', color: 'var(--text-secondary)', textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
+                  <a href={`#${item.to}`} className="mobile-menu-link" onClick={() => setMenuOpen(false)}>
                     <Icon name={item.icon} size={20} />
                     {item.label}
                   </a>
