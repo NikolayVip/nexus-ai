@@ -122,7 +122,7 @@ a:hover { color: var(--accent-hover); }
   color: var(--accent);
 }
 
-/* ---- Buttons — CRITICAL: must look like real buttons ---- */
+/* ---- Buttons — пилюли, тёплая тема ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -134,7 +134,7 @@ a:hover { color: var(--accent-hover); }
   font-weight: var(--font-semibold);
   line-height: 1;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   cursor: pointer;
   user-select: none;
   transition: all var(--duration-fast) var(--ease-out);
@@ -145,38 +145,39 @@ a:hover { color: var(--accent-hover); }
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
 
-/* Primary Button */
+/* Primary — тёмная пилюля */
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: 0 2px 8px var(--accent-glow);
+  background: #1C1B17;
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: #2A2823;
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px var(--accent-glow);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
 }
 
 .btn-primary:active {
   transform: translateY(0);
-  background: var(--accent-active);
+  background: #3A3833;
 }
 
-/* Secondary Button */
+/* Secondary — прозрачная с рамкой */
 .btn-secondary {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--text-primary);
   border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
 }
 
 .btn-secondary:hover {
-  background: var(--surface-3);
+  background: var(--bg-hover);
   border-color: var(--border-strong);
   transform: translateY(-1px);
 }
@@ -190,6 +191,7 @@ a:hover { color: var(--accent-hover); }
   background: transparent;
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
 }
 
 .btn-ghost:hover {
@@ -201,8 +203,9 @@ a:hover { color: var(--accent-hover); }
 /* Destructive Button */
 .btn-destructive {
   background: var(--error-soft);
-  color: var(--error);
-  border: 1px solid var(--error);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-full);
 }
 
 .btn-destructive:hover {
@@ -238,19 +241,18 @@ a:hover { color: var(--accent-hover); }
 /* ---- Cards ---- */
 .card {
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm), var(--inner-glow);
-  transition: border-color var(--duration-normal), box-shadow var(--duration-normal), transform var(--duration-fast);
+  box-shadow: none;
+  transition: border-color var(--duration-normal), transform var(--duration-fast);
 }
 
 .card:hover {
-  border-color: var(--border-default);
-  box-shadow: var(--shadow-md), var(--inner-glow);
+  border-color: var(--border-strong);
 }
 
 .card-elevated {
-  box-shadow: var(--shadow-lg), var(--inner-glow);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 
 .card-outlined {
@@ -299,9 +301,9 @@ a:hover { color: var(--accent-hover); }
 
 .input-error { border-color: var(--error); }
 
-/* ---- Progress ---- */
+/* ---- Progress — тонкие, скруглённые, зелёные ---- */
 .progress {
-  height: 8px;
+  height: 6px;
   background: var(--surface-2);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -309,7 +311,7 @@ a:hover { color: var(--accent-hover); }
 
 .progress-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--success);
   border-radius: inherit;
   transition: width var(--duration-slower) var(--ease-out);
 }
@@ -336,20 +338,21 @@ a:hover { color: var(--accent-hover); }
 .badge-locked    { background: var(--surface-2);    color: var(--text-muted); }
 .badge-soon      { background: var(--warning-soft); color: var(--warning); }
 .badge-new       { background: var(--accent-soft);  color: var(--accent); }
+.badge-success   { background: var(--success); color: #FFFFFF; } /* зелёная пилюля с белым текстом */
 
-/* ---- Tabs ---- */
+/* ---- Tabs — пилюли на траке ---- */
 .tabs {
   display: flex;
   gap: var(--space-1);
   background: var(--surface-1);
   padding: var(--space-1);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
 }
 
 .tab {
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
   color: var(--text-tertiary);
@@ -360,15 +363,15 @@ a:hover { color: var(--accent-hover); }
   min-height: 36px;
 }
 
-.tab:hover { color: var(--text-secondary); background: var(--surface-2); }
-.tab.active { color: var(--text-primary); background: var(--bg-elevated); box-shadow: var(--shadow-xs); }
+.tab:hover { color: var(--text-secondary); background: var(--surface-1); }
+.tab.active { color: var(--text-primary); background: var(--bg-elevated); }
 
 /* ---- Modal ---- */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(5, 6, 10, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(28, 27, 23, 0.85);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,7 +384,7 @@ a:hover { color: var(--accent-hover); }
   background: var(--bg-overlay);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: 0 24px 64px -16px rgba(0,0,0,0.2);
   max-width: 520px;
   width: 100%;
   max-height: 85vh;

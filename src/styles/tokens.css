@@ -4,62 +4,59 @@
    ============================================================ */
 
 :root {
-  /* ---- Base / Background ---- */
-  --bg-deep:       #05060a;
-  --bg-base:       #090b12;
-  --bg-elevated:   #0e1019;
-  --bg-overlay:    #13161f;
-  --bg-card:       #11141d;
-  --bg-hover:      #161a25;
+  /* ---- Base / Background (тёплая кремовая) ---- */
+  --bg-deep:       #F7F3EA;
+  --bg-base:       #F7F3EA;
+  --bg-elevated:   #FFFFFF;
+  --bg-overlay:    rgba(247, 243, 234, 0.92);
+  --bg-card:       #FFFFFF;
+  --bg-hover:      #FAF8F3;
 
   /* ---- Surfaces ---- */
-  --surface-1:     rgba(255, 255, 255, 0.03);
-  --surface-2:     rgba(255, 255, 255, 0.06);
-  --surface-3:     rgba(255, 255, 255, 0.09);
-  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-1:     rgba(0, 0, 0, 0.04);
+  --surface-2:     rgba(0, 0, 0, 0.06);
+  --surface-3:     rgba(0, 0, 0, 0.09);
+  --surface-hover: rgba(0, 0, 0, 0.08);
 
   /* ---- Borders ---- */
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-default: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.18);
   --border-focus:  var(--accent);
 
   /* ---- Text ---- */
-  --text-primary:   #f2f3fc;
-  --text-secondary: #b9bedb;
-  --text-tertiary:  #8890b8;
-  --text-muted:     #5c6388;
-  --text-disabled:  #4a5075;
-  --text-inverse:   #05060a;
+  --text-primary:   #1C1B17;
+  --text-secondary: #6E6A5F;
+  --text-tertiary:  #A69F8F;
+  --text-muted:     #C4C0B0;
+  --text-disabled:  #E5E0D5;
+  --text-inverse:   #F7F3EA;
 
-  /* ---- Brand Accent — Warm Amber Gold ---- */
-  --accent:        #f59e0b;
-  --accent-hover:  #fbbf24;
-  --accent-active: #d97706;
-  --accent-soft:   rgba(245, 158, 11, 0.12);
-  --accent-glow:   rgba(245, 158, 11, 0.25);
-  --accent-contrast: #0a0800;
+  /* ---- Brand Accent — яркий зелёный (Brilliant-подобный) ---- */
+  --accent:        #4C9A2A;
+  --accent-hover:  #3D7E22;
+  --accent-active: #2E5B1B;
+  --accent-soft:   rgba(76, 154, 42, 0.12);
+  --accent-glow:   rgba(76, 154, 42, 0.2);
+  --accent-contrast: #1C1B17;
 
-  /* ---- Secondary Accent — Teal ---- */
-  --accent2:       #14b8a6;
-  --accent2-hover: #2dd4bf;
-  --accent2-soft:  rgba(20, 184, 166, 0.12);
+  /* ---- Success (единственный яркий цвет на экране, кроме предметных акцентов) ---- */
+  --success:       #4C9A2A;
+  --success-soft:  rgba(76, 154, 42, 0.12);
 
-  /* ---- Tertiary — Rose ---- */
-  --accent3:       #f43f5e;
-  --accent3-soft:  rgba(244, 63, 94, 0.12);
-
-  /* ---- Semantic ---- */
-  --success:       #22c55e;
-  --success-soft:  rgba(34, 197, 94, 0.12);
-  --warning:       #f59e0b;
+  /* ---- Semantic (тёплый персиково-кремовый для ошибок) ---- */
+  --warning:       #F59E0B;
   --warning-soft:  rgba(245, 158, 11, 0.12);
-  --error:         #ef4444;
-  --error-soft:    rgba(239, 68, 68, 0.12);
-  --info:          #3b82f6;
-  --info-soft:     rgba(59, 130, 246, 0.12);
+  --error:         #F6EBDD;
+  --error-soft:    rgba(246, 235, 221, 0.6);
+  --error-border:  #EAD9BF;
+  --error-text:    #B5886E;
 
-  /* ---- Subject Accent Colors ---- */
+  /* ---- Info (не используется, но для совместимости) ---- */
+  --info:          #4C9A2A;
+  --info-soft:     rgba(76, 154, 42, 0.12);
+
+  /* ---- Subject Accent Colors (сохраняем текущие предметные акценты) ---- */
   --subject-math:      #6366f1;
   --subject-math-soft: rgba(99, 102, 241, 0.15);
   --subject-physics:   #f59e0b;
@@ -136,8 +133,8 @@
   --shadow-lg:   0 16px 48px -12px rgba(0,0,0,0.6);
   --shadow-xl:   0 24px 64px -16px rgba(0,0,0,0.7);
 
-  /* ---- Inner glow ---- */
-  --inner-glow: inset 0 1px 0 rgba(255,255,255,0.05);
+  /* ---- Inner glow (отключён для светлой темы) ---- */
+  --inner-glow: none;
 
   /* ---- Motion ---- */
   --duration-instant: 0ms;
