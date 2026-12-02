@@ -4,6 +4,7 @@ import { progressStore } from '../data/progress/browserStore';
 import ChatPanel from '../features/tutor/ChatPanel';
 import ThemeModal from '../features/tutor/ThemeModal';
 import Icon from '../components/ui/Icon';
+import AmbientLeaves from '../components/ui/AmbientLeaves';
 import {
   changeIntent,
   changeSubject,
@@ -71,6 +72,7 @@ export default function TutorPage() {
     return (
       <div className="tutor-immersive tutor-immersive-start" style={style}>
         <div className="tutor-immersive-backdrop">
+          <AmbientLeaves />
           <div className="tutor-immersive-card">
             <span className="tutor-immersive-pill">ИИ-РЕПЕТИТОР</span>
             <h1 className="tutor-immersive-title">

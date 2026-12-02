@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/ui/Icon';
+import AmbientLeaves from '../../components/ui/AmbientLeaves';
 import { demoStudent } from '../../data/demo';
 import { computeStreak, getLessonsDone, getSuggestion, type Suggestion } from '../../data/progress/selectors';
 import { useProgressState, useSubjects } from '../../hooks/useProgress';
@@ -42,6 +43,7 @@ export default function WelcomeHero() {
 
   return (
     <section className="welcome-hero reveal" style={{ '--delay': '0ms' } as CSSProperties}>
+      <AmbientLeaves />
       <div className="welcome-hero-content">
         <p className="welcome-greeting">{dateLabel}</p>
         <h1 className="welcome-title">
