@@ -14,7 +14,7 @@ export default function SubjectCard({ subject }: { subject: Subject }) {
   return (
     <Link to={`/subjects/${subject.id}`} className="subject-card" style={style}>
       <div className="subject-card-icon">
-        <Icon name={subject.icon} size={22} />
+        <Icon name={subject.icon} size={28} />
       </div>
       <div>
         <h3 className="subject-card-name">{subject.name}</h3>

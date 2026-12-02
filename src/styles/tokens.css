@@ -56,23 +56,23 @@
   --info:          #4C9A2A;
   --info-soft:     rgba(76, 154, 42, 0.12);
 
-  /* ---- Subject Accent Colors (сохраняем текущие предметные акценты) ---- */
-  --subject-math:      #6366f1;
-  --subject-math-soft: rgba(99, 102, 241, 0.15);
-  --subject-physics:   #f59e0b;
-  --subject-physics-soft: rgba(245, 158, 11, 0.15);
-  --subject-russian:   #ec4899;
-  --subject-russian-soft: rgba(236, 72, 153, 0.15);
-  --subject-english:   #22c55e;
-  --subject-english-soft: rgba(34, 197, 94, 0.15);
-  --subject-chemistry:  #a855f7;
-  --subject-chemistry-soft: rgba(168, 85, 247, 0.15);
-  --subject-biology:   #0ea5e9;
-  --subject-biology-soft: rgba(14, 165, 233, 0.15);
-  --subject-history:   #fb923c;
-  --subject-history-soft: rgba(251, 146, 60, 0.15);
-  --subject-geography: #14b8a6;
-  --subject-geography-soft: rgba(20, 184, 166, 0.15);
+  /* ---- Subject Accent Colors (насыщенность снижена на 10–15%, менее игрушечные) ---- */
+  --subject-math:      #6A6DE3;
+  --subject-math-soft: rgba(106, 109, 227, 0.15);
+  --subject-physics:   #D98A0B;
+  --subject-physics-soft: rgba(217, 138, 11, 0.15);
+  --subject-russian:   #D95A99;
+  --subject-russian-soft: rgba(217, 90, 153, 0.15);
+  --subject-english:   #2AAD5E;
+  --subject-english-soft: rgba(42, 173, 94, 0.15);
+  --subject-chemistry:  #9A5AD9;
+  --subject-chemistry-soft: rgba(154, 90, 217, 0.15);
+  --subject-biology:   #1A9AD9;
+  --subject-biology-soft: rgba(26, 154, 217, 0.15);
+  --subject-history:   #D98A4C;
+  --subject-history-soft: rgba(217, 138, 76, 0.15);
+  --subject-geography: #1A9AA6;
+  --subject-geography-soft: rgba(26, 154, 166, 0.15);
 
   /* ---- Typography ---- */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
@@ -126,12 +126,12 @@
   --radius-xl:    28px;
   --radius-full:  9999px;
 
-  /* ---- Shadows ---- */
-  --shadow-xs:   0 1px 3px rgba(0,0,0,0.3);
-  --shadow-sm:   0 2px 8px -2px rgba(0,0,0,0.4);
-  --shadow-md:   0 8px 24px -6px rgba(0,0,0,0.5);
-  --shadow-lg:   0 16px 48px -12px rgba(0,0,0,0.6);
-  --shadow-xl:   0 24px 64px -16px rgba(0,0,0,0.7);
+  /* ---- Shadows — только мягкие ---- */
+  --shadow-xs:   0 1px 3px rgba(0,0,0,0.06);
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:   0 1px 3px rgba(0,0,0,0.06);
+  --shadow-lg:   0 1px 3px rgba(0,0,0,0.06);
+  --shadow-xl:   0 1px 3px rgba(0,0,0,0.06);
 
   /* ---- Inner glow (отключён для светлой темы) ---- */
   --inner-glow: none;
