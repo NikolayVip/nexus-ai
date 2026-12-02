@@ -85,6 +85,7 @@ export default function ProgressPage() {
 
       <section className="progress-week">
         <div className="progress-section-heading"><div><span className="eyebrow">РЕГУЛЯРНОСТЬ</span><h2>Последние 7 дней</h2></div><span className="badge">{week.filter((day) => day.studied).length} из 7 дней</span></div>
+        <div className="pill-toggle"><button className="active">Неделя</button><button>Месяц</button></div>
         <div className="progress-week-grid">{week.map((day) => <div className="progress-week-day" key={day.dayKey} aria-label={`${dateLabel(day.dayKey)}: ${day.studied ? 'занимался' : 'занятий не было'}`}><div className="progress-week-bar"><div className="progress-week-fill" style={{ height: day.studied ? '100%' : '4%' }} /></div><span>{weekday.format(day.date).replace('.', '')}</span><small>{day.date.getDate()}</small></div>)}</div>
         <p className="muted progress-note">День отмечается, когда ты занимаешься с репетитором или выполняешь учебное действие. Время занятий приложение пока не измеряет.</p>
       </section>
