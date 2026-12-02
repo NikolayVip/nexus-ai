@@ -85,6 +85,12 @@
   color: var(--text-tertiary);
 }
 
+.progress-metric-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
 /* ---- Переключатель периодов — пилюли на траке ---- */
 .pill-toggle {
   display: flex;

@@ -77,10 +77,30 @@ export default function ProgressPage() {
       </section>
 
       <section className="progress-metrics" aria-label="Основные показатели">
-        <article className="progress-metric"><span className="progress-metric-icon"><Icon name="check" size={20} /></span><span className="progress-metric-label">Уроков пройдено</span><strong>{lessonsDone}</strong><small>{completedTopics} тем завершено</small></article>
-        <article className="progress-metric"><span className="progress-metric-icon"><Icon name="tasks" size={20} /></span><span className="progress-metric-label">Заданий с результатом</span><strong>{totalAnswers}</strong><small>{totalAttempts} попыток всего</small></article>
-        <article className="progress-metric"><span className="progress-metric-icon"><Icon name="target" size={20} /></span><span className="progress-metric-label">Точность ответов</span><strong>{totalAnswers ? `${accuracy}%` : '—'}</strong><small>{totalAnswers ? `${correctAnswers} верных в последних попытках` : 'Пройди первый тест'}</small></article>
-        <article className="progress-metric"><span className="progress-metric-icon"><Icon name="flame" size={20} /></span><span className="progress-metric-label">Серия занятий</span><strong>{streak}</strong><small>{streak === 1 ? 'день подряд' : 'дней подряд'}</small></article>
+        <article className="progress-metric">
+          <span className="progress-metric-icon"><Icon name="check" size={20} /></span>
+          <strong className="progress-metric-value">{lessonsDone}</strong>
+          <span className="progress-metric-label">Уроков пройдено</span>
+          <small className="progress-metric-sub">{completedTopics} тем завершено</small>
+        </article>
+        <article className="progress-metric">
+          <span className="progress-metric-icon"><Icon name="tasks" size={20} /></span>
+          <strong className="progress-metric-value">{totalAnswers}</strong>
+          <span className="progress-metric-label">Заданий с результатом</span>
+          <small className="progress-metric-sub">{totalAttempts} попыток всего</small>
+        </article>
+        <article className="progress-metric">
+          <span className="progress-metric-icon"><Icon name="target" size={20} /></span>
+          <strong className="progress-metric-value">{totalAnswers ? `${accuracy}%` : '—'}</strong>
+          <span className="progress-metric-label">Точность ответов</span>
+          <small className="progress-metric-sub">{totalAnswers ? `${correctAnswers} верных в последних попытках` : 'Пройди первый тест'}</small>
+        </article>
+        <article className="progress-metric">
+          <span className="progress-metric-icon"><Icon name="flame" size={20} /></span>
+          <strong className="progress-metric-value">{streak}</strong>
+          <span className="progress-metric-label">Серия занятий</span>
+          <small className="progress-metric-sub">{streak === 1 ? 'день подряд' : 'дней подряд'}</small>
+        </article>
       </section>
 
       <section className="progress-week">

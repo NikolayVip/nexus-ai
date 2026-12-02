@@ -7,6 +7,7 @@ import { progressStore } from '../data/progress/browserStore';
 import { useGrade } from '../hooks/useGrade';
 import { useProgressState, useSubjects } from '../hooks/useProgress';
 import { checkNumericAnswer, checkShortTextAnswer } from '../data/answerCheck';
+import { plural } from '../utils/plural';
 import './assignments.css';
 
 export default function AssignmentsPage() {
@@ -217,7 +218,7 @@ export default function AssignmentsPage() {
               {topic?.status === 'locked' && <span className="diagnostic-badge">Диагностика</span>}
               <span className="assignment-card-description">{assignment.description}</span>
               <span className="assignment-card-footer">
-                <span>{assignment.questions.length} вопроса</span>
+                <span>{assignment.questions.length} {plural(assignment.questions.length, ['вопрос', 'вопроса', 'вопросов'])}</span>
                 <span>{done ? `${done}/${assignment.questions.length} отвечено` : 'Не начат'} <Icon name="arrow" size={15} /></span>
               </span>
               <ProgressBar value={done / assignment.questions.length * 100} label={`Прогресс: ${assignment.title}`} />

@@ -113,7 +113,7 @@ export default function TutorContextPanel({
               {statusLabel[launch.topic.status]}
             </span>
             <span className="muted">
-              {launch.topic.lessonsDone} из {launch.topic.lessonsTotal} {lessonsWord(launch.topic.lessonsTotal)}
+              · {launch.topic.lessonsDone} из {launch.topic.lessonsTotal} {lessonsWord(launch.topic.lessonsTotal)}
             </span>
           </p>
           {(launch.request.intent === 'learn' || launch.request.intent === 'continue') && (
