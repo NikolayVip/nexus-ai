@@ -1,16 +1,17 @@
-import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
-import type { Subject, TutorIntent, TutorSessionRequest } from '../../types';
+import type { Subject, TutorSessionRequest } from '../../types';
 import { lessonsWord, topicsWord } from '../../utils/plural';
 import { getContinueTarget } from './recommendations';
+void lessonsWord;
+void topicsWord;
 
-const buttonLabel: Partial<Record<TutorIntent, string>> = {
+const buttonLabel: Record<string, string> = {
   continue: 'Продолжить обучение',
   learn: 'Начать обучение',
   review: 'Повторить материал',
 };
 
-const currentLabel: Partial<Record<TutorIntent, string>> = {
+const currentLabel: Record<string, string> = {
   continue: 'Текущая тема',
   learn: 'Следующая тема',
   review: 'Повторение',
@@ -26,7 +27,7 @@ export default function SubjectHeader({ subject, onStart }: SubjectHeaderProps) 
   const completedTopics = subject.topics.filter((t) => t.status === 'completed').length;
 
   return (
-    <section className="subject-header reveal" style={{ '--delay': '0ms' } as CSSProperties}>
+    <section className="subject-header reveal">
       <div className="subject-header-top">
         <div className="subject-header-icon">
           <Icon name={subject.icon} size={28} />
@@ -44,7 +45,7 @@ export default function SubjectHeader({ subject, onStart }: SubjectHeaderProps) 
         <span className="subject-progress-value">{subject.progress}%</span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
+      <div className="subject-header-actions">
         {target ? (
           <>
             <button
@@ -57,8 +58,8 @@ export default function SubjectHeader({ subject, onStart }: SubjectHeaderProps) 
               <Icon name={target.intent === 'review' ? 'refresh' : 'play'} size={18} />
               {buttonLabel[target.intent]}
             </button>
-            <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)' }}>
-              {currentLabel[target.intent]}: <strong style={{ color: 'var(--text-primary)' }}>{target.topic.title}</strong>
+            <span className="subject-header-current">
+              {currentLabel[target.intent]}: <strong>{target.topic.title}</strong>
             </span>
           </>
         ) : (
@@ -68,16 +69,16 @@ export default function SubjectHeader({ subject, onStart }: SubjectHeaderProps) 
         )}
       </div>
 
-      <dl style={{ display: 'flex', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
-        <div>
-          <dt style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: 'var(--tracking-wider)' }}>Уроки</dt>
-          <dd style={{ fontSize: 'var(--text-base)', fontWeight: 'var(--font-semibold)', color: 'var(--text-primary)', marginTop: 'var(--space-1)' }}>{subject.lessonsDone} из {subject.lessonsTotal} {lessonsWord(subject.lessonsTotal)}</dd>
+      <div className="subject-header-stats">
+        <div className="subject-stat">
+          <div className="subject-stat-value">{subject.lessonsDone} из {subject.lessonsTotal}</div>
+          <div className="subject-stat-label">уроков</div>
         </div>
-        <div>
-          <dt style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: 'var(--tracking-wider)' }}>Темы</dt>
-          <dd style={{ fontSize: 'var(--text-base)', fontWeight: 'var(--font-semibold)', color: 'var(--text-primary)', marginTop: 'var(--space-1)' }}>{completedTopics} из {subject.topics.length} {topicsWord(subject.topics.length)}</dd>
+        <div className="subject-stat">
+          <div className="subject-stat-value">{completedTopics} из {subject.topics.length}</div>
+          <div className="subject-stat-label">тем</div>
         </div>
-      </dl>
+      </div>
     </section>
   );
 }

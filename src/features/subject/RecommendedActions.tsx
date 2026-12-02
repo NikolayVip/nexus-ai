@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import type { IconName, Subject, TutorIntent, TutorSessionRequest } from '../../types';
 import { getRecommendedActions } from './recommendations';
@@ -21,10 +20,9 @@ export default function RecommendedActions({ subject, onStart }: RecommendedActi
   return (
     <aside
       className="reveal"
-      style={{ '--delay': '220ms' } as CSSProperties}
       aria-labelledby="actions-title"
     >
-      <div className="section-header" style={{ marginBottom: 'var(--space-4)' }}>
+      <div className="section-header">
         <h2 id="actions-title" className="section-title">Что делать дальше</h2>
       </div>
 
@@ -34,7 +32,7 @@ export default function RecommendedActions({ subject, onStart }: RecommendedActi
         </p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+      <div className="recommended-actions-list">
         {actions.map((action) => (
           <div key={action.id} className="recommended-action">
             <div className="recommended-action-icon">
