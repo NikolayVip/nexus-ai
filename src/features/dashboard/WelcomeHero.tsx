@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/ui/Icon';
 import { demoStudent } from '../../data/demo';
+import '../../features/tutor/tutor.css';
 import { computeStreak, getLessonsDone, getSuggestion, type Suggestion } from '../../data/progress/selectors';
 import { useProgressState, useSubjects } from '../../hooks/useProgress';
 import { daysWord, lessonsWord } from '../../utils/plural';
@@ -53,7 +54,7 @@ export default function WelcomeHero() {
         </p>
 
         <div className="hero-actions">
-          <Link to="/tutor" className="btn btn-primary btn-hero">
+          <Link to="/tutor" className="btn btn-primary btn-gradient">
             <Icon name="spark" size={18} />
             Спросить ИИ-репетитора
             <Icon name="arrow" size={18} />

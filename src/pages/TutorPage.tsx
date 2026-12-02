@@ -71,16 +71,16 @@ export default function TutorPage() {
     return (
       <div className="tutor-immersive tutor-immersive-start" style={style}>
         <div className="tutor-immersive-backdrop">
-          <AmbientLeaves />
           <div className="tutor-immersive-card">
             <h1 className="tutor-immersive-title">
               Давай займёмся: {topicTitle || 'квадратными корнями'}
             </h1>
             <p className="tutor-immersive-subtitle">Разберём шаг за шагом</p>
-            <button type="button" className="btn btn-primary tutor-immersive-btn" onClick={handleStart} disabled={!isLaunchOk}>
+            <button type="button" className="btn btn-primary tutor-immersive-btn btn-gradient" onClick={handleStart} disabled={!isLaunchOk}>
               {isLaunchOk ? (lessonsDone > 0 ? 'Продолжить занятие' : 'Начать занятие') : 'Выберите тему и действие'}
             </button>
           </div>
+          <AmbientLeaves />
         </div>
 
         {isModalOpen && (

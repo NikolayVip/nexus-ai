@@ -262,16 +262,17 @@
 }
 
 .topic-card-status {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: var(--text-sm);
-  font-weight: var(--font-bold);
+  font-family: 'Neucha', 'Comic Sans MS', 'Segoe UI', cursive;
+  font-size: var(--text-lg);
+  font-weight: 400;
   margin-top: 2px;
 }
 
@@ -295,11 +296,7 @@
   color: var(--text-tertiary);
 }
 
-.topic-card-status.locked .status-locked-icon {
-  width: 12px;
-  height: 12px;
-  color: var(--text-tertiary);
-}
+
 
 .topic-card-info {
   flex: 1;

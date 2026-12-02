@@ -263,11 +263,12 @@
 }
 
 .summary-count.handwritten {
-  font-family: 'Caveat', 'Comic Sans MS', 'Segoe UI', cursive;
-  font-weight: 600;
+  font-family: 'Neucha', 'Comic Sans MS', 'Segoe UI', cursive;
+  font-weight: 400;
   color: var(--accent);
-  font-size: var(--text-xl);
-  white-space: nowrap;
+  font-size: var(--text-lg);
+  flex: 1;
+  text-align: right;
 }
 
 .summary-label {

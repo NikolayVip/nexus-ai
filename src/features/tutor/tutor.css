@@ -547,14 +547,11 @@
   margin: 0;
 }
 
-.tutor-immersive-btn {
-  width: 100%;
-  height: 56px;
-  padding: 0 var(--space-8);
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  border-radius: var(--radius-full);
-  margin: 0;
+/* ============================================================
+   Общая градиентная кнопка с медленным световым бликом
+   Используется и на главной, и в репетиторе — без копипасты
+   ============================================================ */
+.btn-gradient {
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
   color: var(--accent-contrast);
   border: none;
@@ -563,7 +560,7 @@
   transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.tutor-immersive-btn::before {
+.btn-gradient::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -576,29 +573,39 @@
     transparent 100%
   );
   transform: translateX(-100%);
-  transition: transform 0.8s var(--ease-out);
+  transition: transform 2.2s var(--ease-in-out);
 }
 
-.tutor-immersive-btn:hover:not(:disabled) {
+.btn-gradient:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px var(--accent-20);
 }
 
-.tutor-immersive-btn:hover:not(:disabled)::before {
+.btn-gradient:hover:not(:disabled)::before {
   transform: translateX(100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tutor-immersive-btn::before {
+  .btn-gradient::before {
     display: none;
   }
 }
 
-.tutor-immersive-btn:disabled {
+.btn-gradient:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+}
+
+.tutor-immersive-btn {
+  width: 100%;
+  height: 56px;
+  padding: 0 var(--space-8);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  margin: 0;
 }
 
 /* ---- Состояние 2 — «ЗАНЯТИЕ» ---- */
