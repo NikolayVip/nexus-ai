@@ -249,10 +249,25 @@
   margin-bottom: var(--space-4);
 }
 
+.summary-tests {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
 .summary-count {
   font-size: var(--text-2xl);
   font-weight: var(--font-bold);
   color: var(--text-primary);
+}
+
+.summary-count.handwritten {
+  font-family: 'Caveat', 'Comic Sans MS', 'Segoe UI', cursive;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: var(--text-xl);
+  white-space: nowrap;
 }
 
 .summary-label {

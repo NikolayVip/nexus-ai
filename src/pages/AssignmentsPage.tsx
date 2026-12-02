@@ -199,10 +199,10 @@ export default function AssignmentsPage() {
       <div className="assignment-summary card">
         <div className="summary-icon"><Icon name="tasks" size={22} /></div>
         <div>
-          <strong>{availableAssignments.length} тестов доступно</strong>
+          <span className="summary-tests">{availableAssignments.length} тестов доступно</span>
           <p className="muted">Можно пройти тесты по открытым и ещё не изученным темам.</p>
         </div>
-        <span className="summary-count">{getTaskAttemptCount(progress)} попыток сохранено</span>
+        <span className="summary-count handwritten">{getTaskAttemptCount(progress)} попыток сохранено</span>
       </div>
       <div className="assignment-grid">
         {availableAssignments.map((assignment) => {

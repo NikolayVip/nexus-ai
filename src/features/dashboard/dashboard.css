@@ -186,6 +186,7 @@
 .subject-card-icon {
   width: 48px;
   height: 48px;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-md);
   background: var(--subject-soft, var(--accent-soft));
   display: flex;

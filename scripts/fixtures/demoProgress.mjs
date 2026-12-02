@@ -4,6 +4,7 @@
 export const demoProgress = {
   version: 1,
   topics: [
+    { grade: 8, subjectId: 'math', topicId: 'diagnostic', lessonsDone: 3, lastScore: 85 },
     { grade: 8, subjectId: 'math', topicId: 'fractions', lessonsDone: 6, lastScore: 91 },
     { grade: 8, subjectId: 'math', topicId: 'roots', lessonsDone: 6, lastScore: 64 },
     { grade: 8, subjectId: 'math', topicId: 'quadratic', lessonsDone: 4 },

@@ -62,7 +62,6 @@ export default function TutorPage() {
 
   const handleStart = () => setIsStarted(true);
   const handleFinish = () => setIsStarted(false);
-  const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
   // ============================================================
@@ -74,32 +73,13 @@ export default function TutorPage() {
         <div className="tutor-immersive-backdrop">
           <AmbientLeaves />
           <div className="tutor-immersive-card">
-            <span className="tutor-immersive-pill">ИИ-РЕПЕТИТОР</span>
             <h1 className="tutor-immersive-title">
-              Давай займёмся {topicTitle || 'квадратными корнями'}
+              Давай займёмся: {topicTitle || 'квадратными корнями'}
             </h1>
-            <p className="tutor-immersive-subtitle">Разберём тему шаг за шагом — в своём темпе</p>
-            <p className="tutor-demo-note" role="note" style={{ marginTop: 'var(--space-2)', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
-              <span className="badge badge-soon">Демо</span>
-              {' '}Демонстрационный режим: ответы собираются по заготовленным шаблонам с учётом выбранной темы. Настоящая языковая модель пока не подключена.
-            </p>
+            <p className="tutor-immersive-subtitle">Разберём шаг за шагом</p>
             <button type="button" className="btn btn-primary tutor-immersive-btn" onClick={handleStart} disabled={!isLaunchOk}>
               {isLaunchOk ? (lessonsDone > 0 ? 'Продолжить занятие' : 'Начать занятие') : 'Выберите тему и действие'}
             </button>
-            <div className="tutor-immersive-meta">
-              <span className="tutor-immersive-meta-subject">{subject?.name || 'Математика'} · {lessonsDone} из {lessonsTotal} уроков</span>
-              <a href="#" className="tutor-immersive-meta-change" onClick={(e) => { e.preventDefault(); handleOpenModal(); }}>
-                Сменить тему
-              </a>
-            </div>
-            {isLaunchOk && lessonsDone > 0 && (
-              <div className="tutor-immersive-progress">
-                <div className="progress progress-sm">
-                  <div className="progress-fill" style={{ width: `${Math.round((lessonsDone / lessonsTotal) * 100)}%` }} />
-                </div>
-                <span className="tutor-immersive-progress-text">{lessonsDone} из {lessonsTotal} уроков пройдено</span>
-              </div>
-            )}
           </div>
         </div>
 

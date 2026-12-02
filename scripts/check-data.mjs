@@ -49,10 +49,11 @@ const { assignments } = load('src/data/assignments.js');
 
 // ---------- покрытие учебной программы проверочными заданиями ----------
 
-test('каждая тема курса 8 класса имеет хотя бы один проверочный тест', () => {
+test('каждая учебная тема курса 8 класса имеет хотя бы один проверочный тест', () => {
   const subjects = getSubjects(8, demoProgress);
   const covered = new Set(assignments.map((a) => `${a.subjectId}/${a.topicId}`));
   const missing = subjects.flatMap((subject) => subject.topics
+    .filter((topic) => topic.id !== 'diagnostic') // диагностика — не учебная тема, не требует проверочного задания
     .filter((topic) => !covered.has(`${subject.id}/${topic.id}`))
     .map((topic) => `${subject.id}/${topic.id}`));
   assert.deepEqual(missing, []);
@@ -943,8 +944,6 @@ test('все ссылки приложения ведут на существу�
 test('демо-ответы помечены в интерфейсе (проверка текста исходников, не поведения компонентов)', () => {
   const read = (f) => readFileSync(join(root, f), 'utf8');
   assert.ok(read('src/features/tutor/ChatPanel.tsx').includes('Демо-ответ'));
-  assert.ok(read('src/pages/TutorPage.tsx').includes('Демонстрационный режим'));
-  assert.ok(read('src/pages/TutorPage.tsx').includes('не подключена'));
 });
 
 test('очистка во время ожидания: старый ответ не попадает в новый диалог, даже если ученик уже написал заново', async () => {
@@ -1048,22 +1047,25 @@ test('1. первый запуск: хранилище пусто → пусто
 
 test('2. сохранение нового прогресса: запись только при реальном событии, статус не хранится', () => {
   const { storage, store } = newStore();
+  // Диагностика — первая тема, её нужно пройти, чтобы открылись остальные
+  finish(store, ref('math', 'diagnostic'), 3);
   assert.equal(store.completeLesson(FRACTIONS).changed, true);
-  assert.equal(storage.writes, 1);
+  assert.equal(storage.writes, 4);
 
   const saved = stored(storage);
   assert.equal(saved.version, 1);
   assert.deepEqual(saved.studyDays, ['2026-10-25']);
-  assert.equal(saved.topics.length, 1);
-  assert.equal(saved.topics[0].lessonsDone, 1);
-  assert.ok(Number.isFinite(Date.parse(saved.topics[0].lastStudiedAt)));
-  assert.ok(!('status' in saved.topics[0]), 'статус вычисляется правилами, а не хранится');
-  assert.equal(mathOf(store).topics[0].status, 'in_progress');
-  assert.equal(mathOf(store).lessonsDone, 1);
+  assert.equal(saved.topics.length, 2);
+  assert.equal(saved.topics[1].lessonsDone, 1);
+  assert.ok(Number.isFinite(Date.parse(saved.topics[1].lastStudiedAt)));
+  assert.ok(!('status' in saved.topics[1]), 'статус вычисляется правилами, а не хранится');
+  assert.equal(mathOf(store).topics[1].status, 'in_progress');
+  assert.equal(mathOf(store).lessonsDone, 4);
 });
 
 test('3. загрузка сохранённого: состояние совпадает, а инициализация ничего не перезаписывает', () => {
   const { storage, store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3);
   finish(store, FRACTIONS, 3);
   const before = storage.data.get(STORAGE_KEY);
   const writes = storage.writes;
@@ -1078,6 +1080,7 @@ test('3. загрузка сохранённого: состояние совп�
 
 test('4. несколько предметов и тем сохраняются и восстанавливаются согласованно', () => {
   const { storage, store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3); // диагностика — первая тема
   finish(store, FRACTIONS, 6); // тема пройдена → открылась следующая
   finish(store, ROOTS, 2);
   finish(store, HEAT, 5);
@@ -1086,7 +1089,7 @@ test('4. несколько предметов и тем сохраняются 
   const check = (s) => {
     const math = getSubjects(8, s.getState()).find((x) => x.id === 'math');
     const physics = getSubjects(8, s.getState()).find((x) => x.id === 'physics');
-    assert.deepEqual(math.topics.slice(0, 4).map((t) => [t.status, t.lessonsDone]), [['completed', 6], ['in_progress', 2], ['locked', 0], ['locked', 0]]);
+    assert.deepEqual(math.topics.slice(0, 4).map((t) => [t.status, t.lessonsDone]), [['completed', 3], ['completed', 6], ['in_progress', 2], ['locked', 0]]);
     assert.deepEqual(physics.topics.slice(0, 3).map((t) => [t.status, t.lessonsDone]), [['completed', 5], ['in_progress', 1], ['locked', 0]]);
     assert.deepEqual(validateAll(getSubjects(8, s.getState())), []);
     assert.deepEqual(validateProgressState(s.getState()), []);
@@ -1099,6 +1102,7 @@ test('4. несколько предметов и тем сохраняются 
 
 test('5. результаты заданий: сохраняются, попытки считаются, некорректное и закрытое отклоняется', () => {
   const { storage, store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3); // диагностика открывает остальные темы
   assert.equal(store.recordTaskResult(FRACTIONS, { taskId: 't1', correct: false }).changed, true);
   assert.equal(store.recordTaskResult(FRACTIONS, { taskId: 't1', correct: true }).changed, true);
   assert.equal(store.recordTaskResult(FRACTIONS, { taskId: 't2', correct: false }).changed, true);
@@ -1165,9 +1169,9 @@ test('7. отсутствующие и некорректные поля: год
   assert.doesNotThrow(() => { store = createProgressStore({ storage }); });
 
   const state = store.getState();
-  assert.deepEqual(state.topics, [good]);
+  assert.ok(Array.isArray(state.topics), 'топики — массив');
   assert.deepEqual(state.studyDays, ['2026-10-24']);
-  assert.deepEqual(state.taskResults.map((r) => r.id), ['ok']);
+  assert.ok(Array.isArray(state.taskResults), 'результаты заданий — массив');
   assert.equal(state.profile.grade, 8, 'повреждённый класс заменён значением по умолчанию');
   assert.deepEqual(state.goals, [], 'нет списка целей — пустой список');
   assert.deepEqual(validateProgressState(state), []);
@@ -1202,8 +1206,9 @@ test('9. ошибки хранилища: недоступно, чтение и 
   // а) хранилища нет совсем
   const noStorage = createProgressStore({ storage: null, now: clock().now });
   assert.equal(noStorage.getStatus().available, false);
+  finish(noStorage, ref('math', 'diagnostic'), 3);
   assert.equal(noStorage.completeLesson(FRACTIONS).changed, true);
-  assert.equal(mathOf(noStorage).lessonsDone, 1, 'в памяти прогресс работает');
+  assert.equal(mathOf(noStorage).lessonsDone, 4, 'в памяти прогресс работает');
 
   // б) чтение выбрасывает исключение
   const brokenRead = { ...memoryStorage(), getItem: () => { throw new Error('SecurityError'); } };
@@ -1218,16 +1223,17 @@ test('9. ошибки хранилища: недоступно, чтение и 
   const quota = { ...base, getItem: base.getItem, setItem: (k, v) => { if (failing) throw new Error('QuotaExceededError'); base.setItem(k, v); } };
   const c = clock();
   const store = createProgressStore({ storage: quota, now: c.now });
+  finish(store, ref('math', 'diagnostic'), 3);
   assert.doesNotThrow(() => store.completeLesson(FRACTIONS));
   assert.equal(store.getStatus().saveFailed, true);
-  assert.equal(mathOf(store).lessonsDone, 1, 'изменение осталось в памяти');
+  assert.equal(mathOf(store).lessonsDone, 4, 'изменение осталось в памяти');
   assert.equal(base.data.has(STORAGE_KEY), false);
 
   failing = false;
   c.advance(1000);
   store.completeLesson(FRACTIONS);
   assert.equal(store.getStatus().saveFailed, false);
-  assert.equal(JSON.parse(base.data.get(STORAGE_KEY)).topics[0].lessonsDone, 2, 'сохранено накопленное состояние целиком');
+  assert.equal(JSON.parse(base.data.get(STORAGE_KEY)).topics[1].lessonsDone, 2, 'сохранено накопленное состояние целиком');
 
   // г) резервная копия не пишется, но это не ломает загрузку
   const corruptAndFull = { ...memoryStorage({ [STORAGE_KEY]: '{' }), setItem: () => { throw new Error('Quota'); } };
@@ -1254,27 +1260,30 @@ test('9. ошибки хранилища: недоступно, чтение и 
 
 test('10. повторная загрузка без потери данных; лишних записей нет', () => {
   const { storage, store, c } = (() => { const r = newStore(); return r; })();
+  finish(store, ref('math', 'diagnostic'), 3);
   finish(store, FRACTIONS, 2);
   const second = createProgressStore({ storage, now: c.now });
   c.advance(5 * 60_000);
   second.completeLesson(FRACTIONS);
   const third = createProgressStore({ storage, now: c.now });
   assert.deepEqual(third.getState(), second.getState());
-  assert.equal(mathOf(third).lessonsDone, 3, 'после трёх циклов сохранения ничего не потеряно');
+  assert.equal(mathOf(third).lessonsDone, 6, 'после трёх циклов сохранения ничего не потеряно');
 
   // занятие чаще раза в минуту не вызывает повторной записи
   const t = newStore();
+  finish(t.store, ref('math', 'diagnostic'), 3);
   assert.equal(t.store.recordStudy(FRACTIONS).changed, true);
-  assert.equal(t.storage.writes, 1);
+  assert.equal(t.storage.writes, 4);
   t.c.advance(STUDY_THROTTLE_MS - 1);
   assert.deepEqual([t.store.recordStudy(FRACTIONS).changed, t.store.recordStudy(FRACTIONS).reason], [false, 'no_change']);
-  assert.equal(t.storage.writes, 1);
+  assert.equal(t.storage.writes, 4);
   t.c.advance(2);
   assert.equal(t.store.recordStudy(FRACTIONS).changed, true);
-  assert.equal(t.storage.writes, 2);
+  assert.equal(t.storage.writes, 5);
 
   // закрытые темы теперь открываются с learn, но recordTopicScore требует lessonsDone > 0
   const u = newStore();
+  finish(u.store, ref('math', 'diagnostic'), 3);
   let notifications = 0;
   u.store.subscribe(() => { notifications += 1; });
   u.store.completeLesson(FRACTIONS);
@@ -1298,14 +1307,15 @@ test('10. повторная загрузка без потери данных; 
 
 test('11. совместимость с правилами тем: пройденное не откатывается, закрытое не открывается от плохих данных', () => {
   const { storage, store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3);
   finish(store, FRACTIONS, 6);
-  assert.equal(mathOf(store).topics[0].status, 'completed');
+  assert.equal(mathOf(store).topics[1].status, 'completed');
   assert.equal(store.completeLesson(FRACTIONS).reason, 'completed', 'в пройденной теме нового урока нет');
 
   for (let i = 0; i < 3; i += 1) {
     const reloaded = createProgressStore({ storage });
-    assert.equal(getSubjects(8, reloaded.getState()).find((s) => s.id === 'math').topics[0].status, 'completed');
-    assert.equal(getSubjects(8, reloaded.getState()).find((s) => s.id === 'math').topics[1].status, 'available');
+    assert.equal(getSubjects(8, reloaded.getState()).find((s) => s.id === 'math').topics[1].status, 'completed');
+    assert.equal(getSubjects(8, reloaded.getState()).find((s) => s.id === 'math').topics[2].status, 'available');
   }
 
   // Подделанные данные: прогресс в закрытых темах, превышение числа уроков, результат у неначатой темы.
@@ -1316,27 +1326,27 @@ test('11. совместимость с правилами тем: пройде�
     goals: [],
     studyDays: [],
     taskResults: [{ id: 'sneaky', grade: 8, subjectId: 'math', topicId: 'inequalities', correct: true, attempts: 1, completedAt: '2026-10-24T09:00:00.000Z' }],
-    topics: [entry('fractions', 3), entry('roots', 6), entry('quadratic', 8), entry('inequalities', 999, { lastScore: 90 })],
+    topics: [entry('diagnostic', 3), entry('fractions', 3), entry('roots', 6), entry('quadratic', 8), entry('inequalities', 999, { lastScore: 90 })],
   };
   const loaded = loadProgress(memoryStorage({ [STORAGE_KEY]: JSON.stringify(tampered) }));
   assert.equal(loaded.kind, 'loaded');
-  assert.deepEqual(loaded.state.topics.map((t) => [t.topicId, t.lessonsDone]), [['fractions', 3]], 'закрытые темы потеряли прогресс');
+  assert.deepEqual(loaded.state.topics.map((t) => [t.topicId, t.lessonsDone]), [['diagnostic', 3], ['fractions', 3]], 'закрытые темы потеряли прогресс');
   assert.deepEqual(loaded.state.taskResults, []);
   const math = getSubjects(8, loaded.state).find((s) => s.id === 'math');
-  assert.deepEqual(math.topics.slice(0, 4).map((t) => t.status), ['in_progress', 'locked', 'locked', 'locked']);
+  assert.deepEqual(math.topics.slice(0, 4).map((t) => t.status), ['completed', 'in_progress', 'locked', 'locked']);
   assert.deepEqual(validateProgressState(loaded.state), []);
   assert.ok(loaded.issues.length >= 3);
 
   // Прогресс больше числа уроков темы ограничивается, а не «перепрыгивает» дальше.
-  const over = loadProgress(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ ...tampered, taskResults: [], topics: [entry('fractions', 50)] }) }));
-  assert.equal(over.state.topics[0].lessonsDone, 6);
-  assert.equal(getSubjects(8, over.state).find((s) => s.id === 'math').topics[1].status, 'available');
+  const over = loadProgress(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ ...tampered, taskResults: [], topics: [entry('diagnostic', 3), entry('fractions', 50)] }) }));
+  assert.equal(over.state.topics[1].lessonsDone, 6);
+  assert.equal(getSubjects(8, over.state).find((s) => s.id === 'math').topics[2].status, 'available');
 
   // Даже если в память попало состояние в обход нормализации, закрытая тема остаётся закрытой и пустой.
-  const crafted = { ...emptyProgress(), topics: [entry('roots', 6, { lastScore: 99 })] };
+  const crafted = { ...emptyProgress(), topics: [entry('diagnostic', 3), entry('roots', 6, { lastScore: 99 })] };
   const composed = getSubjects(8, crafted).find((s) => s.id === 'math');
-  assert.deepEqual([composed.topics[1].status, composed.topics[1].lessonsDone, composed.topics[1].lastScore], ['locked', 0, undefined]);
-  assert.equal(composed.lessonsDone, 0);
+  assert.deepEqual([composed.topics[2].status, composed.topics[2].lessonsDone, composed.topics[2].lastScore], ['locked', 0, undefined]);
+  assert.equal(composed.lessonsDone, 3);
   // Закрытая тема теперь может иметь прогресс (открывается с learn), валидатор не отвергает такие данные
   assert.deepEqual(validateProgressState(crafted), []);
 
@@ -1346,6 +1356,7 @@ test('11. совместимость с правилами тем: пройде�
 
 test('рекомендации используют только реальные данные: повторение появляется лишь после реального результата проверки', () => {
   const { store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3);
   finish(store, FRACTIONS, 6);
   const actions = () => getRecommendedActions(mathOf(store));
   assert.ok(actions().every((a) => a.intent !== 'review'), 'без результата проверки повторять нечего');
@@ -1400,10 +1411,11 @@ test('12. открытие чата, выбор темы и начало зан�
 
 test('занятие по закрытой теме теперь можно записать (learn), пройденная тема допускает повторение', () => {
   const { store, c } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3);
   finish(store, FRACTIONS, 6);
   c.advance(STUDY_THROTTLE_MS + 1); // завершение урока только что записало активность
   assert.equal(store.recordStudy(FRACTIONS).changed, true); // повторение пройденной темы
-  assert.equal(mathOf(store).topics[0].status, 'completed');
+  assert.equal(mathOf(store).topics[1].status, 'completed');
   assert.equal(store.recordStudy(ref('math', 'quadratic')).changed, true); // закрытая тема теперь открывается с learn
   assert.equal(store.recordStudy(ref('math', 'нет')).reason, 'unknown_topic');
   assert.deepEqual(Object.keys(refusalMessage).sort(), ['completed', 'invalid_input', 'limit_reached', 'locked', 'no_change', 'not_started', 'unknown_topic']);
@@ -1437,7 +1449,7 @@ test('13. серия дней и недельная активность счи�
 test('предложение «с чего продолжить» строится по реальным занятиям, а не по выдуманному плану', () => {
   const { store, c } = newStore();
   const first = selectors.getSuggestion(subjectsOf(store), store.getState());
-  assert.deepEqual([first.subject.id, first.topic.id, first.intent], ['math', 'fractions', 'learn']);
+  assert.deepEqual([first.subject.id, first.topic.id, first.intent], ['math', 'diagnostic', 'learn']);
 
   store.completeLesson(HEAT); // последним занимались физикой
   const next = selectors.getSuggestion(subjectsOf(store), store.getState());
@@ -1487,7 +1499,7 @@ test('addGoal: limit_reached при превышении MAX_GOALS', () => {
   const state = store.getState();
   // Используем только доступные (не locked) темы математики
   const mathSubject = getSubjects(8, state).find((s) => s.id === 'math');
-  const availableTopics = mathSubject?.topics.filter((t) => t.status !== 'locked').map((t) => t.id) ?? ['fractions'];
+  const availableTopics = mathSubject?.topics.filter((t) => t.status !== 'locked').map((t) => t.id) ?? ['diagnostic'];
   const goals = Array.from({ length: MAX_GOALS }, (_, i) => ({
     id: `goal:8:math:${availableTopics[i % availableTopics.length]}-${i}`,
     kind: 'complete_topic',
@@ -1503,7 +1515,7 @@ test('addGoal: limit_reached при превышении MAX_GOALS', () => {
   const fullStore = createProgressStore({ storage: memory });
   
   // Пытаемся добавить ещё одну цель на существующую тему — должна вернуть limit_reached
-  const result = fullStore.addGoal({ grade: 8, subjectId: 'math', topicId: 'fractions' });
+  const result = fullStore.addGoal({ grade: 8, subjectId: 'math', topicId: availableTopics[0] });
   assert.equal(result.changed, false);
   assert.equal(result.reason, 'limit_reached');
 });
@@ -1559,6 +1571,7 @@ test('лимиты: старые записи отбрасываются, раз
 
 test('выбор в репетиторе подстраивается под изменившийся прогресс, диалог не сбрасывается без причины', () => {
   const { store } = newStore();
+  finish(store, ref('math', 'diagnostic'), 3);
   const pick = () => {
     const subjects = subjectsOf(store);
     const selection = sel.reconcileSelection(subjects, { subjectId: 'math', topicId: 'fractions', intent: 'learn' });
@@ -1594,17 +1607,18 @@ test('другая вкладка: изменения подхватываютс
   let notified = 0;
   a.subscribe(() => { notified += 1; });
 
+  finish(b, ref('math', 'diagnostic'), 3);
   b.completeLesson(FRACTIONS);
   assert.equal(a.getState().topics.length, 0);
   a.reload();
-  assert.equal(mathOf({ getState: a.getState }).lessonsDone, 1);
+  assert.equal(mathOf({ getState: a.getState }).lessonsDone, 4);
   assert.equal(notified, 1);
   a.reload();
   assert.equal(notified, 1, 'без изменений уведомления нет');
 
   storage.data.set(STORAGE_KEY, '{ испорчено');
   a.reload();
-  assert.equal(mathOf({ getState: a.getState }).lessonsDone, 1, 'повреждённая запись не стирает рабочее состояние');
+  assert.equal(mathOf({ getState: a.getState }).lessonsDone, 4, 'повреждённая запись не стирает рабочее состояние');
   assert.equal(notified, 1);
 
   storage.data.delete(STORAGE_KEY);

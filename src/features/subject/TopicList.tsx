@@ -79,7 +79,11 @@ export default function TopicList({ subject, onStart }: { subject: Subject; onSt
               >
                 <div className={`topic-card-status ${isCompleted ? 'done' : isInProgress ? 'active' : topic.status === 'locked' ? 'locked' : 'available'}`}>
                   <Icon name={statusIcon[topic.status]} size={16} />
-                  {topic.status === 'locked' && <span className="status-locked-label">Впереди по программе</span>}
+                  {topic.status === 'locked' && (
+                    <svg className="status-locked-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Впереди по программе">
+                      <path d="M4 8 L8 4 M8 4 L12 8 M8 4 L8 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
                 </div>
                 <div className="topic-card-info">
                   <h3 className="topic-card-title">{topic.title}</h3>
