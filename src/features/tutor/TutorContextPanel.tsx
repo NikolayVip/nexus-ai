@@ -33,40 +33,49 @@ export default function TutorContextPanel({
 
   return (
     <aside className="tutor-context reveal" style={{ '--delay': '60ms' } as CSSProperties} aria-label="Настройки занятия">
-      <div className="field">
-        <label htmlFor="tutor-subject">Предмет</label>
-        <select id="tutor-subject" value={selection.subjectId ?? ''} onChange={(e) => onSubject(e.target.value)}>
-          {subjects.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <section className="tutor-section">
+        <span className="tutor-section-label">Предмет и тема</span>
+        <div className="field">
+          <label htmlFor="tutor-subject">Предмет</label>
+          <div className="select-wrapper">
+            <select id="tutor-subject" value={selection.subjectId ?? ''} onChange={(e) => onSubject(e.target.value)}>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            <span className="select-arrow">▾</span>
+          </div>
+        </div>
 
-      <div className="field">
-        <label htmlFor="tutor-topic">Тема</label>
-        <select
-          id="tutor-topic"
-          value={selection.topicId ?? ''}
-          onChange={(e) => onTopic(e.target.value)}
-          disabled={!subject}
-        >
-          {selection.topicId === null && (
-            <option value="" disabled>
-              Нет доступных тем
-            </option>
-          )}
-          {subject?.topics.map((t, index) => (
-            <option key={t.id} value={t.id} disabled={getAllowedIntents(subject, t.id).length === 0}>
-              {index + 1}. {t.title} — {statusLabel[t.status]}
-            </option>
-          ))}
-        </select>
-      </div>
+        <div className="field">
+          <label htmlFor="tutor-topic">Тема</label>
+          <div className="select-wrapper">
+            <select
+              id="tutor-topic"
+              value={selection.topicId ?? ''}
+              onChange={(e) => onTopic(e.target.value)}
+              disabled={!subject}
+            >
+              {selection.topicId === null && (
+                <option value="" disabled>
+                  Нет доступных тем
+                </option>
+              )}
+              {subject?.topics.map((t, index) => (
+                <option key={t.id} value={t.id} disabled={getAllowedIntents(subject, t.id).length === 0}>
+                  {index + 1}. {t.title} — {statusLabel[t.status]}
+                </option>
+              ))}
+            </select>
+            <span className="select-arrow">▾</span>
+          </div>
+        </div>
+      </section>
 
-      <div className="field">
-        <span className="field-label" id="intent-label">Учебное действие</span>
+      <section className="tutor-section">
+        <span className="tutor-section-label">Учебное действие</span>
         <div className="intent-grid" role="group" aria-labelledby="intent-label">
           {intentOrder.map((intent) => {
             const enabled = allowedIntents.includes(intent);
@@ -92,11 +101,13 @@ export default function TutorContextPanel({
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {launch.ok ? (
-        <div className="tutor-summary" aria-label="Текущий режим">
-          <p className="tutor-summary-title">Текущий режим</p>
+      <section className="tutor-section">
+        <span className="tutor-section-label">Текущий режим</span>
+        {launch.ok ? (
+          <div className="tutor-summary" aria-label="Текущий режим">
+            <p className="tutor-summary-title">Текущий режим</p>
           <div className="tutor-summary-head">
             <div className="subject-icon">
               <Icon name={launch.subject.icon} size={20} />
@@ -130,6 +141,7 @@ export default function TutorContextPanel({
           {launch.message}
         </p>
       )}
+      </section>
 
       <p className="tutor-reset-note muted">При смене предмета, темы или действия диалог начинается заново.</p>
     </aside>

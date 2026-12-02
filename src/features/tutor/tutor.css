@@ -239,13 +239,123 @@
 .tutor-context {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
   padding: var(--space-5);
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), var(--inner-glow);
+  box-shadow: none;
   overflow-y: auto;
+}
+
+.tutor-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.tutor-section-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+/* ---- Styled Selects ---- */
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  appearance: none;
+  outline: none;
+}
+
+.select-wrapper select:hover {
+  border-color: var(--border-strong);
+}
+
+.select-wrapper select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.select-arrow {
+  position: absolute;
+  right: var(--space-3);
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  pointer-events: none;
+  transition: color var(--duration-fast);
+}
+
+.select-wrapper select:focus + .select-arrow {
+  color: var(--accent);
+}
+
+/* ---- Intent Buttons — карточки с радиусом 12px ---- */
+.tutor-intent-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  text-align: left;
+  width: 100%;
+}
+
+.tutor-intent-btn:hover:not(:disabled) {
+  border-color: var(--border-default);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+.tutor-intent-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tutor-intent-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-left-width: 3px;
+  border-left-style: solid;
+  color: var(--accent-active);
+}
+
+.tutor-intent-btn.active .tutor-intent-btn-icon {
+  color: var(--accent-active);
+}
+
+.tutor-intent-btn-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .tutor-context-title {

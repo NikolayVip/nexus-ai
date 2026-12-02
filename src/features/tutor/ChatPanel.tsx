@@ -5,8 +5,6 @@ import type { SendOutcome } from './chatSession';
 import Composer from './Composer';
 import type { LaunchCheck } from './selection';
 
-const QUICK_PROMPTS = ['Объясни тему простыми словами', 'Дай подсказку к задаче', 'Мне непонятно'];
-
 interface ChatPanelProps {
   launch: LaunchCheck;
   state: ChatState;
@@ -43,20 +41,22 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
       <div className="chat-messages" ref={listRef} role="log" aria-live="polite" aria-label="Сообщения диалога">
         {isEmpty && (
           <div className="chat-empty">
-            <Icon name="spark" size={32} />
+            <div className="chat-empty-icon">
+              <Icon name="spark" size={40} />
+            </div>
             {launch.ok ? (
               <>
-                <h3 className="chat-empty-title">Диалог пока пуст</h3>
-                <p className="chat-empty-subtitle">Нажмите «Начать занятие» или задайте вопрос по теме «{launch.topic.title}».</p>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => onSend(null)}>
-                  Начать занятие
-                </button>
-                <div className="chat-empty-prompts">
-                  {QUICK_PROMPTS.map((prompt) => (
-                    <button key={prompt} type="button" className="btn btn-secondary btn-sm" onClick={() => onSend(prompt)}>
-                      {prompt}
-                    </button>
-                  ))}
+                <h3 className="chat-empty-title">Начнём с квадратных корней?</h3>
+                <p className="chat-empty-subtitle">Выбрана тема «{launch.topic.title}». Задайте вопрос или начните занятие с репетитором.</p>
+                <div className="chat-empty-actions">
+                  <button type="button" className="btn btn-primary btn-sm" onClick={() => onSend(null)}>
+                    <Icon name="play" size={14} />
+                    Начать занятие
+                  </button>
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSend('Объясни тему простыми словами')}>
+                    <Icon name="book" size={14} />
+                    Объяснить тему
+                  </button>
                 </div>
               </>
             ) : (
