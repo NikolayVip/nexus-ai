@@ -172,7 +172,7 @@ export default function AssignmentsPage() {
             <div className="result-score">{Math.round((score / selected.questions.length) * 100)}%</div>
             <p>Правильных ответов: {score} из {selected.questions.length}</p>
             <button className="btn btn-primary" type="button" onClick={() => chooseAssignment('')}>К списку тестов</button>
-            <button className="btn btn-ghost" type="button" onClick={() => chooseAssignment(selected.id)}>Пройти ещё раз</button>
+            <button className="btn btn-primary" type="button" onClick={() => chooseAssignment(selected.id)}>Пройти ещё раз</button>
           </section>
         ) : (
           <button
