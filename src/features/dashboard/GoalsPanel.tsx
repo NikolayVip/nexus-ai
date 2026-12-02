@@ -18,11 +18,11 @@ export default function GoalsPanel() {
       <div className="goals-panel-header">
         <h2 id="goals-title" className="section-title">Текущие цели</h2>
         <div className="goals-panel-header-actions">
-          <span className="badge badge-new">
+          <span className="badge badge-success">
             <Icon name="target" size={14} />
             {goals.filter((g) => g.status !== 'done').length} активных
           </span>
-          <Link to="/progress" className="btn btn-ghost btn-sm">
+          <Link to="/progress" className="btn btn-primary btn-sm">
             <Icon name="target" size={14} /> Добавить цель
           </Link>
         </div>

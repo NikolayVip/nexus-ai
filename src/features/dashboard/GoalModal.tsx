@@ -68,7 +68,7 @@ export default function GoalModal({ isOpen, onClose }: GoalModalProps) {
         ref={modalRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        style={{ '--accent': selectedSubject?.accent ?? '#7c8cff' } as CSSProperties}
+        style={{ '--accent': selectedSubject?.accent ?? '#4C9A2A' } as CSSProperties}
       >
         <header className="modal-header">
           <h2 id="goal-modal-title">Добавить цель</h2>
@@ -133,12 +133,12 @@ export default function GoalModal({ isOpen, onClose }: GoalModalProps) {
         </div>
 
         <footer className="modal-footer">
-          <button className="btn btn-ghost" onClick={onClose}>Отмена</button>
+          <button className="btn btn-secondary" onClick={onClose}>Отмена</button>
           <button
             className="btn btn-primary"
             onClick={handleAddGoal}
             disabled={!canAdd}
-            style={{ background: `linear-gradient(135deg, ${selectedSubject?.accent ?? '#7c8cff'}, ${selectedSubject?.accent2 ?? '#a8b1ff'})` }}
+            style={{ background: `linear-gradient(135deg, ${selectedSubject?.accent ?? '#4C9A2A'}, ${selectedSubject?.accent2 ?? '#4C9A2A'})` }}
           >
             Добавить цель
           </button>
