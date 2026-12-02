@@ -1,13 +1,28 @@
 import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import ProgressBar from '../../components/ui/ProgressBar';
-import type { Subject } from '../../types';
-import { Link } from 'react-router-dom';
+import type { Subject, TutorSessionRequest } from '../../types';
 import { lessonsWord } from '../../utils/plural';
 import { statusIcon } from './statusLabels';
 
-export default function TopicList({ subject }: { subject: Subject }) {
+export default function TopicList({ subject, onStart }: { subject: Subject; onStart: (request: TutorSessionRequest) => void }) {
   const completed = subject.topics.filter((t) => t.status === 'completed').length;
+
+  // Текущая тема для карточки «Продолжить»: в процессе, иначе первая доступная, иначе первая тема
+  const currentTopic =
+    subject.topics.find((t) => t.status === 'in_progress') ??
+    subject.topics.find((t) => t.status === 'available') ??
+    subject.topics[0];
+
+  const intentFor = (topic: { status: string }): 'learn' | 'continue' | 'review' => {
+    if (topic.status === 'completed') return 'review';
+    if (topic.status === 'in_progress') return 'continue';
+    return 'learn';
+  };
+
+  const startTopic = (topicId: string) => {
+    onStart({ subjectId: subject.id, topicId, intent: intentFor(subject.topics.find((t) => t.id === topicId)!) });
+  };
 
   return (
     <section
@@ -20,40 +35,65 @@ export default function TopicList({ subject }: { subject: Subject }) {
         <span className="badge badge-new">{completed} из {subject.topics.length} пройдено</span>
       </div>
 
-      <ul className="topic-list">
-        {subject.topics.map((topic, index) => (
-          <li
-            key={topic.id}
-            className={`topic-item ${topic.status === 'locked' ? 'locked' : ''}`}
-            title={topic.status === 'locked' ? 'Откроется после завершения предыдущей темы' : undefined}
+      {/* Карточка «Продолжить» — крупная, с прогресс-полосой текущей темы */}
+      {currentTopic && (
+        <div className="continue-card">
+          <div className="continue-card-header">
+            <span className="continue-card-label">Продолжить</span>
+            <span className="continue-card-progress-text">
+              {currentTopic.lessonsDone} из {currentTopic.lessonsTotal} {lessonsWord(currentTopic.lessonsTotal)}
+            </span>
+          </div>
+          <h3 className="continue-card-title">{currentTopic.title}</h3>
+          <p className="continue-card-meta">{currentTopic.summary}</p>
+          <ProgressBar
+            value={Math.round((currentTopic.lessonsDone / currentTopic.lessonsTotal) * 100)}
+            label={`Прогресс по теме «${currentTopic.title}»`}
+          />
+          <button
+            type="button"
+            className="btn btn-primary continue-card-btn"
+            onClick={() => startTopic(currentTopic.id)}
           >
-            <div className={`topic-item-status ${topic.status === 'completed' ? 'done' : topic.status === 'in_progress' ? 'active' : 'locked'}`}>
-              <Icon name={statusIcon[topic.status]} size={16} />
-            </div>
-            <div className="topic-item-info">
-              <h3 className="topic-item-title">
-                {index + 1}. {topic.title}
-              </h3>
-              <p className="topic-item-meta">
-                {topic.summary} · {topic.lessonsDone} из {topic.lessonsTotal} {lessonsWord(topic.lessonsTotal)}
-                {topic.lastScore !== undefined && ` · результат ${topic.lastScore}%`}
-              </p>
-              {topic.status === 'in_progress' && (
-                <div style={{ marginTop: 'var(--space-2)' }}>
-                  <ProgressBar
-                    value={Math.round((topic.lessonsDone / topic.lessonsTotal) * 100)}
-                    label={`Прогресс по теме «${topic.title}»`}
-                  />
+            Открыть <Icon name="arrow" size={14} />
+          </button>
+        </div>
+      )}
+
+      <ul className="topic-list">
+        {subject.topics.map((topic) => {
+          const isCompleted = topic.status === 'completed';
+          const isInProgress = topic.status === 'in_progress';
+          const isCurrent = currentTopic && topic.id === currentTopic.id;
+
+          return (
+            <li
+              key={topic.id}
+              className={`topic-item ${isCompleted ? 'completed' : ''} ${isInProgress ? 'in-progress' : ''} ${isCurrent ? 'current' : ''}`}
+            >
+              <button
+                type="button"
+                className="topic-card"
+                onClick={() => startTopic(topic.id)}
+                aria-label={topic.title}
+              >
+                <div className={`topic-card-status ${isCompleted ? 'done' : isInProgress ? 'active' : 'available'}`}>
+                  <Icon name={statusIcon[topic.status]} size={16} />
                 </div>
-              )}
-            </div>
-            {topic.status !== 'locked' && (
-              <Link className="btn btn-ghost btn-sm" to={`/subjects/${subject.id}/topics/${topic.id}`}>
-                Открыть <Icon name="arrow" size={14} />
-              </Link>
-            )}
-          </li>
-        ))}
+                <div className="topic-card-info">
+                  <h3 className="topic-card-title">{topic.title}</h3>
+                  <p className="topic-card-meta">
+                    {topic.summary} · {topic.lessonsDone} из {topic.lessonsTotal} {lessonsWord(topic.lessonsTotal)}
+                    {topic.lastScore !== undefined && ` · результат ${topic.lastScore}%`}
+                  </p>
+                </div>
+                <div className="topic-card-arrow">
+                  <Icon name="arrow" size={14} />
+                </div>
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 'var(--space-4)', lineHeight: 'var(--leading-relaxed)' }}>

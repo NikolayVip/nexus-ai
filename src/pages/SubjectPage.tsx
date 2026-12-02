@@ -50,7 +50,7 @@ export default function SubjectPage() {
       <SubjectHeader subject={subject} onStart={handleStart} />
 
       <div className="subject-body">
-        <TopicList subject={subject} />
+        <TopicList subject={subject} onStart={handleStart} />
         <RecommendedActions subject={subject} onStart={handleStart} />
       </div>
 
