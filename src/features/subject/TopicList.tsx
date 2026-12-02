@@ -77,8 +77,9 @@ export default function TopicList({ subject, onStart }: { subject: Subject; onSt
                 onClick={() => startTopic(topic.id)}
                 aria-label={topic.title}
               >
-                <div className={`topic-card-status ${isCompleted ? 'done' : isInProgress ? 'active' : 'available'}`}>
+                <div className={`topic-card-status ${isCompleted ? 'done' : isInProgress ? 'active' : topic.status === 'locked' ? 'locked' : 'available'}`}>
                   <Icon name={statusIcon[topic.status]} size={16} />
+                  {topic.status === 'locked' && <span className="status-locked-label">Впереди по программе</span>}
                 </div>
                 <div className="topic-card-info">
                   <h3 className="topic-card-title">{topic.title}</h3>

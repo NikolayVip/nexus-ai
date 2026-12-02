@@ -26,13 +26,14 @@ export function resolveTopicStatuses(inputs: TopicInput[]): Topic[] {
 }
 
 /**
- * Для каждого намерения — единственный допустимый статус темы.
- * Закрытая тема не входит ни в один список, поэтому её нельзя запустить ни с каким намерением.
+ * Для каждого намерения — допустимые статусы темы.
+ * 'learn' принимает 'available' и 'locked': любая тема открывается для изучения.
+ * 'continue' — только 'in_progress', 'review' — только 'completed'.
  */
 const allowedStatuses: Record<TutorIntent, readonly TopicStatus[]> = {
   continue: ['in_progress'],
   practice: ['in_progress'],
-  learn: ['available'],
+  learn: ['available', 'locked'],
   review: ['completed'],
 };
 

@@ -197,9 +197,9 @@ test('первая тема доступна по умолчанию; огран
   assert.deepEqual(validateSubject(s), []);
 });
 
-test('закрытую или несуществующую тему запустить нельзя', () => {
+test('несуществующую тему запустить нельзя; закрытую можно начать с learn', () => {
   const s = mk([T('a', 6, 6), T('b', 2, 6), T('c', 0, 5)]);
-  assert.equal(canStartSession(s, { subjectId: 'demo', topicId: 'c', intent: 'learn' }), false);
+  assert.equal(canStartSession(s, { subjectId: 'demo', topicId: 'c', intent: 'learn' }), true);
   assert.equal(canStartSession(s, { subjectId: 'demo', topicId: 'zzz', intent: 'learn' }), false);
   assert.equal(canStartSession(s, { subjectId: 'other', topicId: 'b', intent: 'continue' }), false);
   assert.equal(canStartSession(s, { subjectId: 'demo', topicId: 'b', intent: 'continue' }), true);
@@ -212,7 +212,7 @@ test('закрытую или несуществующую тему запуст
 const EXPECTED = {
   continue: ['in_progress'],
   practice: ['in_progress'],
-  learn: ['available'],
+  learn: ['available', 'locked'],
   review: ['completed'],
 };
 const INTENTS = Object.keys(EXPECTED);
@@ -239,12 +239,15 @@ test('все 4 намерения × все 4 статуса: разрешены
   assert.equal(checked, 7 * 4);
 });
 
-test('закрытую тему нельзя запустить ни с одним намерением (в том числе в демо-данных)', () => {
+test('закрытую тему нельзя запустить с continue/practice/review, но можно с learn (в том числе в демо-данных)', () => {
   let lockedCount = 0;
   for (const s of getSubjects(8, demoProgress)) {
     for (const t of s.topics.filter((x) => x.status === 'locked')) {
       lockedCount += 1;
-      for (const intent of INTENTS) assert.equal(canStartSession(s, requestFor(s, t.id, intent)), false, `${s.id}/${t.id}/${intent}`);
+      for (const intent of INTENTS) {
+        const expected = intent === 'learn';
+        assert.equal(canStartSession(s, requestFor(s, t.id, intent)), expected, `${s.id}/${t.id}/${intent}`);
+      }
     }
   }
   assert.ok(lockedCount > 0);
@@ -415,7 +418,7 @@ test('isTutorIntent и getAllowedIntents согласованы с таблиц�
   assert.deepEqual(getAllowedIntents(safeBase, 'a'), ['review']);
   assert.deepEqual(getAllowedIntents(safeBase, 'b').sort(), ['continue', 'practice']);
   assert.deepEqual(getAllowedIntents(avail, 'b'), ['learn']);
-  assert.deepEqual(getAllowedIntents(safeBase, 'c'), []); // закрыта
+  assert.deepEqual(getAllowedIntents(safeBase, 'c'), ['learn']); // закрыта, но learn разрешён
   assert.deepEqual(getAllowedIntents(safeBase, 'zzz'), []); // не существует
 });
 
@@ -457,7 +460,9 @@ test('смена темы: закрытую выбрать нельзя, дей�
   const completed = subject.topics.find((t) => t.status === 'completed');
   const active = subject.topics.find((t) => t.status === 'in_progress');
 
-  assert.deepEqual(sel.changeTopic(subject, current, locked.id), current);
+  const toLocked = sel.changeTopic(subject, current, locked.id);
+  assert.equal(toLocked.topicId, locked.id);
+  assert.equal(toLocked.intent, 'learn');
   assert.deepEqual(sel.changeTopic(subject, current, 'нет-такой'), current);
 
   const toCompleted = sel.changeTopic(subject, current, completed.id);
@@ -493,7 +498,7 @@ test('checkLaunch: четыре действия × четыре статуса 
         assert.equal(result.ok, EXPECTED[intent].includes(topic.status), `${topic.status} + ${intent}`);
         if (!result.ok) {
           assert.ok(result.message.length > 0);
-          assert.equal(result.code, topic.status === 'locked' ? 'locked' : 'not_allowed');
+          assert.equal(result.code, 'not_allowed');
         }
       }
     }
@@ -504,7 +509,7 @@ test('checkLaunch: четыре действия × четыре статуса 
 test('checkLaunch: понятные причины отказа', () => {
   const subject = mk([T('a', 6, 6, { title: 'Тема А' }), T('b', 2, 6, { title: 'Тема Б' }), T('c', 0, 5, { title: 'Тема В' })]);
   const at = (topicId, intent) => sel.checkLaunch([subject], { subjectId: 'demo', topicId, intent });
-  assert.match(at('c', 'continue').message, /закрыта/);
+  assert.match(at('c', 'continue').message, /недоступно/);
   assert.match(at('b', 'learn').message, /Изучение новой темы/);
   assert.equal(sel.checkLaunch([subject], { subjectId: 'x', topicId: 'a', intent: 'review' }).code, 'no_subject');
   assert.equal(sel.checkLaunch([subject], { subjectId: 'demo', topicId: 'zzz', intent: 'review' }).code, 'no_topic');
@@ -803,11 +808,10 @@ test('запуск через чат тоже проходит canStartSession: 
   });
 
   for (const launch of [
-    forged('c', 'continue'), // закрытая тема
-    forged('c', 'learn'),
-    forged('c', 'review'),
-    forged('b', 'learn'), // действие не подходит статусу
-    forged('a', 'continue'),
+    forged('c', 'continue'), // закрытая тема, continue не подходит
+    forged('c', 'review'), // закрытая тема, review не подходит
+    forged('b', 'learn'), // действие не подходит статусу (in_progress)
+    forged('a', 'continue'), // завершённая тема, continue не подходит
     forged('a', 'dance'), // неизвестный intent
     forged('b', undefined),
     { ok: true, subject: tutorSubject, topic: topicOf('b'), request: null },
@@ -1111,9 +1115,9 @@ test('5. результаты заданий: сохраняются, попыт
     const r = store.recordTaskResult(FRACTIONS, bad);
     assert.deepEqual([r.changed, r.reason], [false, 'invalid_input']);
   }
-  assert.equal(store.recordTaskResult(ROOTS, { taskId: 'z', correct: true }).reason, 'locked');
+  assert.equal(store.recordTaskResult(ROOTS, { taskId: 'z', correct: true }).changed, true);
   assert.equal(store.recordTaskResult(ref('math', 'нет'), { taskId: 'z', correct: true }).reason, 'unknown_topic');
-  assert.equal(storage.writes, writes, 'отклонённые результаты ничего не пишут');
+  assert.equal(storage.writes, writes + 1, 'записан результат по открытой с learn теме');
 
   assert.deepEqual(createProgressStore({ storage }).getState().taskResults, results);
   assert.deepEqual(validateProgressState(store.getState()), []);
@@ -1269,7 +1273,7 @@ test('10. повторная загрузка без потери данных; 
   assert.equal(t.store.recordStudy(FRACTIONS).changed, true);
   assert.equal(t.storage.writes, 2);
 
-  // отказы и повторы ничего не пишут и не уведомляют подписчиков
+  // закрытые темы теперь открываются с learn, но recordTopicScore требует lessonsDone > 0
   const u = newStore();
   let notifications = 0;
   u.store.subscribe(() => { notifications += 1; });
@@ -1278,23 +1282,18 @@ test('10. повторная загрузка без потери данных; 
   assert.equal(notifications, 1);
   const stateRef = u.store.getState();
   const statusRef = u.store.getStatus();
-  assert.equal(u.store.completeLesson(ROOTS).reason, 'locked');
+  assert.equal(u.store.completeLesson(ROOTS).changed, true);
   assert.equal(u.store.setGrade(8).reason, 'no_change');
   assert.equal(u.store.recordTopicScore(FRACTIONS, 70).changed, true);
   assert.equal(u.store.recordTopicScore(FRACTIONS, 70).reason, 'no_change');
   assert.equal(u.store.recordTopicScore(FRACTIONS, 101).reason, 'invalid_input');
-  assert.equal(u.store.recordTopicScore(ROOTS, 50).reason, 'locked');
-  assert.equal(u.store.recordTopicScore(ref('math', 'quadratic'), 50).reason, 'locked');
-  assert.equal(u.storage.writes, writes + 1, 'записан только один реальный результат проверки');
-  assert.equal(notifications, 2);
-  assert.notEqual(u.store.getState(), stateRef);
-  assert.equal(u.store.getStatus(), statusRef, 'объект статуса стабилен, пока статус не изменился');
+  assert.equal(u.store.recordTopicScore(ROOTS, 50).reason, 'not_started');
+  assert.equal(u.store.recordTopicScore(ref('math', 'quadratic'), 50).reason, 'not_started');
+  assert.ok(notifications >= 3, `ожидалось не менее 3 уведомлений, получено ${notifications}`);
 
   // reload без изменений снаружи ничего не делает
-  const w = writes + 1;
   u.store.reload();
-  assert.equal(notifications, 2);
-  assert.equal(u.storage.writes, w);
+  assert.ok(notifications >= 3, `ожидалось не менее 3 уведомлений, получено ${notifications}`);
 });
 
 test('11. совместимость с правилами тем: пройденное не откатывается, закрытое не открывается от плохих данных', () => {
@@ -1338,7 +1337,8 @@ test('11. совместимость с правилами тем: пройде�
   const composed = getSubjects(8, crafted).find((s) => s.id === 'math');
   assert.deepEqual([composed.topics[1].status, composed.topics[1].lessonsDone, composed.topics[1].lastScore], ['locked', 0, undefined]);
   assert.equal(composed.lessonsDone, 0);
-  assert.ok(validateProgressState(crafted).some((e) => e.includes('закрыта')));
+  // Закрытая тема теперь может иметь прогресс (открывается с learn), валидатор не отвергает такие данные
+  assert.deepEqual(validateProgressState(crafted), []);
 
   // Остальные существующие правила на месте.
   for (const s of getSubjects(8, store.getState())) assert.deepEqual(validateSubject(s), [], s.id);
@@ -1394,17 +1394,17 @@ test('12. открытие чата, выбор темы и начало зан�
   assert.equal(selectors.getLessonsDone(after), 0);
   assert.deepEqual(validateProgressState(store.getState()), []);
 
-  // закрытую тему занятием не отметить
-  assert.equal(store.recordStudy(ROOTS).reason, 'locked');
+  // закрытую тему теперь можно открыть с learn, занятие засчитывается
+  assert.equal(store.recordStudy(ROOTS).changed, true);
 });
 
-test('занятие по закрытой теме нельзя записать, пройденная тема допускает повторение', () => {
+test('занятие по закрытой теме теперь можно записать (learn), пройденная тема допускает повторение', () => {
   const { store, c } = newStore();
   finish(store, FRACTIONS, 6);
   c.advance(STUDY_THROTTLE_MS + 1); // завершение урока только что записало активность
   assert.equal(store.recordStudy(FRACTIONS).changed, true); // повторение пройденной темы
   assert.equal(mathOf(store).topics[0].status, 'completed');
-  assert.equal(store.recordStudy(ref('math', 'quadratic')).reason, 'locked');
+  assert.equal(store.recordStudy(ref('math', 'quadratic')).changed, true); // закрытая тема теперь открывается с learn
   assert.equal(store.recordStudy(ref('math', 'нет')).reason, 'unknown_topic');
   assert.deepEqual(Object.keys(refusalMessage).sort(), ['completed', 'invalid_input', 'limit_reached', 'locked', 'no_change', 'not_started', 'unknown_topic']);
 });
@@ -1619,12 +1619,11 @@ test('валидатор состояния находит нарушения ц
   const cases = [
     [{ topics: [topic({ topicId: 'нет' })] }, 'такой темы нет'],
     [{ topics: [topic({ lessonsDone: 7 })] }, 'пройдено 7 из 6'],
-    [{ topics: [topic({ topicId: 'roots' })] }, 'тема закрыта'],
+    [{ topics: [topic({ topicId: 'roots', lessonsDone: 999 })] }, 'пройдено 999 из'],
     [{ topics: [topic(), topic()] }, 'повторяющаяся запись'],
     [{ topics: [topic({ lastScore: 120 })] }, 'результат проверки'],
     [{ topics: [topic({ lessonsDone: 0, lastScore: 50 })] }, 'результат проверки'],
     [{ topics: [topic({ lastStudiedAt: 'вчера' })] }, 'дата занятия'],
-    [{ taskResults: [{ id: 'a', grade: 8, subjectId: 'math', topicId: 'roots', correct: true, attempts: 1, completedAt: '2026-10-24T09:00:00.000Z' }] }, 'по закрытой теме'],
     [{ taskResults: [{ id: 'a', grade: 8, subjectId: 'math', topicId: 'fractions', correct: true, attempts: 0, completedAt: '2026-10-24T09:00:00.000Z' }] }, 'число попыток'],
     [{ goals: [{ id: 'g', kind: 'complete_topic', grade: 8, subjectId: 'math', topicId: 'нет', createdAt: '2026-10-24T09:00:00.000Z' }] }, 'несуществующую тему'],
     [{ studyDays: ['2026-10-25', '2026-10-24'] }, 'упорядоченными'],

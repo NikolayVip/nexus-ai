@@ -138,7 +138,6 @@ export function validateProgressState(state: ProgressState): string[] {
       continue;
     }
     if (!Number.isInteger(e.lessonsDone) || e.lessonsDone < 0 || e.lessonsDone > total) errors.push(`${at}: пройдено ${e.lessonsDone} из ${total}`);
-    if (statusOf(e.grade, e.subjectId, e.topicId) === 'locked') errors.push(`${at}: тема закрыта, но есть запись о занятиях`);
     if (e.lastScore !== undefined && (!Number.isInteger(e.lastScore) || e.lastScore < 0 || e.lastScore > 100 || e.lessonsDone === 0)) {
       errors.push(`${at}: некорректный результат проверки`);
     }
@@ -152,7 +151,6 @@ export function validateProgressState(state: ProgressState): string[] {
     seenTasks.add(at);
     const status = statusOf(r.grade, r.subjectId, r.topicId);
     if (status === undefined) errors.push(`${at}: такой темы нет`);
-    else if (status === 'locked') errors.push(`${at}: результат по закрытой теме`);
     if (!Number.isInteger(r.attempts) || r.attempts < 1) errors.push(`${at}: число попыток должно быть не меньше 1`);
   }
 
