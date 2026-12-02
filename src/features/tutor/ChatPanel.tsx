@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import Icon from '../../components/ui/Icon';
 import type { ChatState } from './chat';
 import type { SendOutcome } from './chatSession';
@@ -25,7 +25,7 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
   }, [state.messages.length, state.status]);
 
   return (
-    <section className="chat-panel reveal" style={{ '--delay': '120ms' } as CSSProperties} aria-labelledby="chat-title">
+    <section className="chat-panel reveal" aria-labelledby="chat-title">
       <div className="chat-header">
         <div className="chat-header-avatar">
           <Icon name="spark" size={18} />
@@ -34,7 +34,7 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
           <div className="chat-header-title">Диалог</div>
           <div className="chat-header-subtitle">Сообщения репетитора</div>
         </div>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onReset} disabled={isEmpty}>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={onReset} disabled={isEmpty}>
           <Icon name="refresh" size={14} />
           Новый диалог
         </button>
@@ -42,20 +42,18 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
 
       <div className="chat-messages" ref={listRef} role="log" aria-live="polite" aria-label="Сообщения диалога">
         {isEmpty && (
-          <div className="chat-empty" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 'var(--space-8) var(--space-4)', color: 'var(--text-tertiary)', gap: 'var(--space-3)' }}>
+          <div className="chat-empty">
             <Icon name="spark" size={32} />
             {launch.ok ? (
               <>
-                <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--text-secondary)', fontWeight: 'var(--font-semibold)' }}>Диалог пока пуст</h3>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', maxWidth: 320 }}>
-                  Нажмите «Начать занятие» или задайте вопрос по теме «{launch.topic.title}».
-                </p>
+                <h3 className="chat-empty-title">Диалог пока пуст</h3>
+                <p className="chat-empty-subtitle">Нажмите «Начать занятие» или задайте вопрос по теме «{launch.topic.title}».</p>
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => onSend(null)}>
                   Начать занятие
                 </button>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', justifyContent: 'center', marginTop: 'var(--space-2)' }}>
+                <div className="chat-empty-prompts">
                   {QUICK_PROMPTS.map((prompt) => (
-                    <button key={prompt} type="button" className="btn btn-ghost btn-sm" onClick={() => onSend(prompt)}>
+                    <button key={prompt} type="button" className="btn btn-secondary btn-sm" onClick={() => onSend(prompt)}>
                       {prompt}
                     </button>
                   ))}
@@ -63,8 +61,8 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
               </>
             ) : (
               <>
-                <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--text-secondary)', fontWeight: 'var(--font-semibold)' }}>Запуск недоступен</h3>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)' }}>{launch.message}</p>
+                <h3 className="chat-empty-title">Запуск недоступен</h3>
+                <p className="chat-empty-subtitle">{launch.message}</p>
               </>
             )}
           </div>
@@ -96,11 +94,11 @@ export default function ChatPanel({ launch, state, onSend, onRetry, onReset }: C
         )}
 
         {state.status === 'error' && (
-          <div className="chat-error" role="alert" style={{ padding: 'var(--space-3) var(--space-4)', background: 'var(--error-soft)', border: '1px solid var(--error)', borderRadius: 'var(--radius-md)', color: 'var(--error)' }}>
-            <p style={{ marginBottom: 'var(--space-2)' }}>{state.error}</p>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onRetry()}>
+          <div className="chat-error">
+            <p>{state.error}</p>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => onRetry()}>
               <Icon name="refresh" size={14} />
-              Повторить
+              Попробовать ещё раз
             </button>
           </div>
         )}
