@@ -12,7 +12,7 @@ type LeafConfig = {
   blur?: string;
 };
 
-// Передний план: крупные размытые листья по краям всего экрана и нижней кромке
+// Передний план: крупные размытые листья по краям экрана
 const FOREGROUND_LEAVES: LeafConfig[] = [
   { size: 120, left: '2%', top: '78%', duration: '42s', delay: '0s', color: '#1E3B2F', opacity: '0.32', blur: '8px', rotate: '8deg' },
   { size: 100, left: '92%', top: '88%', duration: '52s', delay: '6s', color: '#7A9B6D', opacity: '0.28', blur: '6px', rotate: '-10deg' },
@@ -21,7 +21,7 @@ const FOREGROUND_LEAVES: LeafConfig[] = [
   { size: 130, left: '6%', top: '12%', duration: '50s', delay: '24s', color: '#1E3B2F', opacity: '0.26', blur: '8px', rotate: '10deg' },
 ];
 
-// Средний план: чёткие листья, равномерно по всей ширине, центр с меньшей плотностью
+// Средний план: чёткие листья, равномерно по ширине, центр с меньшей плотностью
 const MIDGROUND_LEAVES: LeafConfig[] = [
   { size: 56, left: '8%', top: '18%', duration: '40s', delay: '2s', color: '#7A9B6D', opacity: '0.60', rotate: '-4deg' },
   { size: 48, left: '92%', top: '28%', duration: '46s', delay: '8s', color: '#1E3B2F', opacity: '0.55', rotate: '4deg' },
@@ -31,6 +31,9 @@ const MIDGROUND_LEAVES: LeafConfig[] = [
   { size: 52, left: '45%', top: '8%', duration: '48s', delay: '10s', color: '#7A9B6D', opacity: '0.40', rotate: '-3deg', blur: '2px' },
   { size: 48, left: '55%', top: '88%', duration: '44s', delay: '16s', color: '#1E3B2F', opacity: '0.42', rotate: '3deg', blur: '2px' },
 ];
+
+const LEAF_PATH = 'M50 2 C70 22 88 48 50 96 C12 48 30 22 50 2';
+const VEIN_PATH = 'M50 2 Q60 40 50 96';
 
 const leafStyle = (config: LeafConfig): CSSProperties => ({
   position: 'absolute',
@@ -49,14 +52,19 @@ export default function AmbientLeaves({ className = '' }: { className?: string }
       {FOREGROUND_LEAVES.map((config, i) => (
         <div key={`fg-${i}`} className="ambient-leaf ambient-leaf-fg" style={leafStyle(config)}>
           <svg viewBox="0 0 100 100" width={config.size} height={config.size} style={{ display: 'block', width: '100%', height: '100%' }}>
+            <defs>
+              <linearGradient id={`leafGradFg${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={config.color === '#1E3B2F' ? '#7A9B6D' : '#1E3B2F'} stopOpacity="1" />
+                <stop offset="100%" stopColor={config.color} stopOpacity="1" />
+              </linearGradient>
+            </defs>
             <path
-              d="M50 95 C30 78 18 48 50 5 C82 48 70 78 50 95"
-              fill={config.color}
-              fillOpacity="1"
+              d={LEAF_PATH}
+              fill={`url(#leafGradFg${i})`}
             />
             <path
-              d="M50 5 Q52 42 50 95"
-              stroke="rgba(0,0,0,0.10)"
+              d={VEIN_PATH}
+              stroke="rgba(0,0,0,0.12)"
               strokeWidth="1.5"
               fill="none"
             />
@@ -66,14 +74,19 @@ export default function AmbientLeaves({ className = '' }: { className?: string }
       {MIDGROUND_LEAVES.map((config, i) => (
         <div key={`mg-${i}`} className="ambient-leaf ambient-leaf-mg" style={leafStyle(config)}>
           <svg viewBox="0 0 100 100" width={config.size} height={config.size} style={{ display: 'block', width: '100%', height: '100%' }}>
+            <defs>
+              <linearGradient id={`leafGradMg${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={config.color === '#1E3B2F' ? '#7A9B6D' : '#1E3B2F'} stopOpacity="1" />
+                <stop offset="100%" stopColor={config.color} stopOpacity="1" />
+              </linearGradient>
+            </defs>
             <path
-              d="M50 95 C30 78 18 48 50 5 C82 48 70 78 50 95"
-              fill={config.color}
-              fillOpacity="1"
+              d={LEAF_PATH}
+              fill={`url(#leafGradMg${i})`}
             />
             <path
-              d="M50 5 Q52 42 50 95"
-              stroke="rgba(0,0,0,0.12)"
+              d={VEIN_PATH}
+              stroke="rgba(0,0,0,0.14)"
               strokeWidth="1.5"
               fill="none"
             />

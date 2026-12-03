@@ -570,6 +570,7 @@
   border: none;
   position: relative;
   overflow: hidden;
+  z-index: 1;
   transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
@@ -577,6 +578,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -589,7 +591,10 @@
   transition: transform 2.2s var(--ease-in-out);
 }
 
-.btn-gradient:hover:not(:disabled) {
+.btn-gradient:hover:not(:disabled),
+.btn-gradient:active:not(:disabled),
+.btn-gradient:focus-visible {
+  color: var(--accent-contrast);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px var(--accent-20);
 }
@@ -876,6 +881,9 @@
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  /* Мягкое затухание листьев у краёв экрана (~80–120px) */
+  -webkit-mask-image: radial-gradient(circle at center, #000 0%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(circle at center, #000 0%, #000 68%, transparent 100%);
 }
 
 .ambient-leaf {
@@ -897,12 +905,18 @@
   }
   15% {
     opacity: 1;
+    transform: translateY(10vh) translateX(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(4px) rotate(6deg);
+    opacity: 1;
   }
   85% {
     opacity: 1;
+    transform: translateY(90vh) translateX(0px) rotate(-4deg);
   }
   100% {
-    transform: translateY(110vh) translateX(12px) rotate(6deg);
+    transform: translateY(110vh) translateX(8px) rotate(6deg);
     opacity: 0;
   }
 }
