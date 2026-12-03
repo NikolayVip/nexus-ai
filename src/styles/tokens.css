@@ -38,7 +38,7 @@
   --accent-active: #162B20;
   --accent-soft:   #7A9B6D;
   --accent-glow:   rgba(30, 59, 47, 0.15);
-  --accent-contrast: #F6F0E6;
+  --accent-contrast: #FAF7F0;
 
   /* ---- Золотистый деталь-акцент ---- */
   --accent-gold:   #C8A24B;
@@ -164,8 +164,8 @@
 /* ---- Accent opacity variants ---- */
 :root {
   --accent-10: rgba(245, 158, 11, 0.10);
-  --accent-15: rgba(245, 158, 11, 0.15);
-  --accent-20: rgba(245, 158, 11, 0.20);
+  --accent-15: rgba(30, 59, 47, 0.15);
+  --accent-20: rgba(30, 59, 47, 0.20);
   --accent-30: rgba(245, 158, 11, 0.30);
   --accent-50: rgba(245, 158, 11, 0.50);
 }
