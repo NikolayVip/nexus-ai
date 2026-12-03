@@ -60,7 +60,7 @@ export default function TopicList({ subject, onStart }: { subject: Subject; onSt
       )}
 
       <ul className="topic-list">
-        {subject.topics.map((topic) => {
+        {subject.topics.map((topic, index) => {
           const isCompleted = topic.status === 'completed';
           const isInProgress = topic.status === 'in_progress';
           const isCurrent = currentTopic && topic.id === currentTopic.id;
@@ -69,6 +69,7 @@ export default function TopicList({ subject, onStart }: { subject: Subject; onSt
             <li
               key={topic.id}
               className={`topic-item ${isCompleted ? 'completed' : ''} ${isInProgress ? 'in-progress' : ''} ${isCurrent ? 'current' : ''}`}
+              style={{ '--delay': `${120 + index * 60}ms` } as React.CSSProperties}
             >
               <button
                 type="button"

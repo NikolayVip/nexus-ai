@@ -79,6 +79,7 @@ export default function TutorPage() {
             <button type="button" className="btn btn-primary tutor-immersive-btn btn-gradient" onClick={handleStart} disabled={!isLaunchOk}>
               {isLaunchOk ? (lessonsDone > 0 ? 'Продолжить занятие' : 'Начать занятие') : 'Выберите тему и действие'}
             </button>
+            <p className="tutor-immersive-signature">Удачи на занятии!</p>
           </div>
           <AmbientLeaves />
         </div>

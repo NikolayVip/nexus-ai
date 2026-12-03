@@ -12,20 +12,24 @@ type LeafConfig = {
   blur?: string;
 };
 
-// Передний план: 2–3 крупных размытых листа у краёв сцены
+// Передний план: крупные размытые листья по краям всего экрана и нижней кромке
 const FOREGROUND_LEAVES: LeafConfig[] = [
   { size: 120, left: '2%', top: '78%', duration: '42s', delay: '0s', color: '#1E3B2F', opacity: '0.32', blur: '8px', rotate: '8deg' },
   { size: 100, left: '92%', top: '88%', duration: '52s', delay: '6s', color: '#7A9B6D', opacity: '0.28', blur: '6px', rotate: '-10deg' },
   { size: 140, left: '4%', top: '62%', duration: '48s', delay: '12s', color: '#1E3B2F', opacity: '0.25', blur: '7px', rotate: '6deg' },
+  { size: 110, left: '86%', top: '45%', duration: '46s', delay: '18s', color: '#7A9B6D', opacity: '0.30', blur: '7px', rotate: '-6deg' },
+  { size: 130, left: '6%', top: '12%', duration: '50s', delay: '24s', color: '#1E3B2F', opacity: '0.26', blur: '8px', rotate: '10deg' },
 ];
 
-// Средний план: 4–5 чётких листа, разные оттенки зелёного из палитры
+// Средний план: чёткие листья, равномерно по всей ширине, центр с меньшей плотностью
 const MIDGROUND_LEAVES: LeafConfig[] = [
-  { size: 56, left: '8%', top: '18%', duration: '40s', delay: '2s', color: '#7A9B6D', opacity: '0.68', rotate: '-4deg' },
-  { size: 48, left: '92%', top: '28%', duration: '46s', delay: '8s', color: '#1E3B2F', opacity: '0.62', rotate: '4deg' },
-  { size: 40, left: '6%', top: '55%', duration: '44s', delay: '14s', color: '#7A9B6D', opacity: '0.58', rotate: '-3deg' },
-  { size: 64, left: '90%', top: '52%', duration: '50s', delay: '18s', color: '#1E3B2F', opacity: '0.72', rotate: '5deg' },
-  { size: 44, left: '10%', top: '82%', duration: '42s', delay: '22s', color: '#7A9B6D', opacity: '0.55', rotate: '-2deg' },
+  { size: 56, left: '8%', top: '18%', duration: '40s', delay: '2s', color: '#7A9B6D', opacity: '0.60', rotate: '-4deg' },
+  { size: 48, left: '92%', top: '28%', duration: '46s', delay: '8s', color: '#1E3B2F', opacity: '0.55', rotate: '4deg' },
+  { size: 40, left: '6%', top: '55%', duration: '44s', delay: '14s', color: '#7A9B6D', opacity: '0.50', rotate: '-3deg' },
+  { size: 64, left: '90%', top: '52%', duration: '50s', delay: '18s', color: '#1E3B2F', opacity: '0.65', rotate: '5deg' },
+  { size: 44, left: '10%', top: '82%', duration: '42s', delay: '22s', color: '#7A9B6D', opacity: '0.48', rotate: '-2deg' },
+  { size: 52, left: '45%', top: '8%', duration: '48s', delay: '10s', color: '#7A9B6D', opacity: '0.40', rotate: '-3deg', blur: '2px' },
+  { size: 48, left: '55%', top: '88%', duration: '44s', delay: '16s', color: '#1E3B2F', opacity: '0.42', rotate: '3deg', blur: '2px' },
 ];
 
 const leafStyle = (config: LeafConfig): CSSProperties => ({
